@@ -1,0 +1,1471 @@
+@@Kompýuter we Windows esaslary||Kompýuteriň içinde näme bardygyny we Windows-yň bu enjamlary nähili dolandyrýandygyny öwreniň.
+::t Enjam esaslary: CPU, RAM, SSD, HDD
+Kompýuteriň esasy üç enjamy bar we olary "kompýuteriň ýaşaýyş jaýy" ýaly görmek bolar.
+{{CPU}} (Central Processing Unit, merkezi işleýiş birligi) — kompýuteriň beýni. Onuň esasy işi fetch-decode-execute syklydyr (alyş–deşifrleme–ýerine ýetiriş):
+1. Fetch — indiki buýrugy ýatdan alýar.
+2. Decode — buýrugy düşündirýär.
+3. Execute — buýrugy ýerine ýetirýär.
+CPU tizligi gigagerts (GHz) bilen ölçenilýär. 3 GHz CPU her sekuntda takmynan 3 milliard takt (clock cycle) ýerine ýetirýär. Bu "3 milliard amal" diýmek däl — käbir amallar birnäçe takt talap edýär. Häzirki CPU-lar köp ýadroly (multi-core): 4, 6, 8 we ondan köp ýadro barmaklykly görnüşde aýratyn amallary bir wagtyň özünde ýerine ýetirýär. Her ýadro "potok" (thread) tehnologiýasy bilen ýene iň ýokary güýje eýe bolup biler. Döwrebap programmalar köp ýadrodan peýdalanýar, ýöne eginleýji (single-thread) programmalar diňe bir ýadro bilen işleýär, şonuň üçin "4 ýadro = 4 essesi tiz" diýip hasaplamak ýalňyş. Şeýle hem CPU 32-bit ýa-da 64-bit arhitekturada işleýär — 64-bit has köp RAM görmäge we has uly hasaplamalara rugsat berýär.
+
+{{RAM}} (Random Access Memory) — gysga wagtly ýat, "stol" ýaly metafora. Işleýän programmalar we açyk faýllar häzir şu ýerde ýatda saklanýar. RAM-de maglumat göz ýaly ýüzmän, islendik adrese göni ýetilýär — şonuň üçin "random access". Öçürensoň RAM doly arsalaýdyr: şu ýerde bolan zat göni ýitýär. RAM-yň tizligi MHz bilen (mysal: DDR4-3200) we göwrümi GB bilen (8, 16, 32 GB) ölçenilýär. Has irki we irki RAM şablonlary (DDR3, DDR4, DDR5) bir-birine laýyk gelmeýär — tizlik hem ýaşaýyş ýeri hem-de onyňlaýyn gysgaýan. RAM ýetensoň Windows "saýlaýyn ýady" (virtual memory, page file) SSD/HDD-da döredýär, ýöne disk RAM-dan has haýal, şonuň üçin PC haýallaýar.
+
+{{SSD}} we {{HDD}} — hemişelik saklaýyş (storage). HDD-de maglumat aýlanýan demir diskde we ýazgy-penjiräni (read-write head) ýüzünde saklanylýar: belli bir maglumaty tapmak üçin penjire aýlanyp, gerek ýere barmaly — şonuň üçin gijikme bolýar we her köçürmeden soň "fragmentasiýa" ýagdaýy ýüze çykýar. SSD-de gersiz hüjreler bar — ýalaňaç hereket ýok, şonuň üçin adatça has tiz we sessiz (tizlik deňeşdirmesi enjamlara we iş ýüküne baglydyr). SSD-lar SATA we NVMe görnüşli bolýar. M.2 — fiziki forma (razýom), NVMe bolsa tizlik berýän protokoldyr; M.2 SSD SATA ýa-da NVMe bolup biler. SSD "TRIM" tehnologiýasy bilen pozlan bölümleri arassalaýar, ýöne ýazyp-okamagyň sanynda çäk bar — şonuň üçin SSD ömrü häzirki günlerde has uzyn. Hem HDD hem SSD SMART gözegçilik ulgamy arkaly öz saglygy barada maglumat saklaýar — CrystalDiskInfo ýaly programmalar bilen barlap bolýar.
+::p Amaly: Enjamlaryňy barla
+1. Task Manager açyň (Ctrl+Shift+Esc) — prosesleri we resurs ulanylyşyny görýän esasy gural.
+2. Performance tabyna geçiň: CPU, Memory, Disk kartoçkalarynda ýokary gije-gündiziň gös-göni grafik görýär.
+3. CPU kartoçkasynda "Logical processors" we "Virtualization" ýagdaýyny ýazyň; Memory kartoçkasynda ulanylan/ýönekeý ulanylyşy görüň; Disk kartoçkasynda SSD mi HDD-mi ýa-da "Form factor: NVMe/SATA" diýip barlaň.
+4. msinfo32 bilen System Information açyň: "Installed Physical Memory" (RAM göwrümi) we "BaseBoard Manufacturer" (enjamlyk enjamlary) ýaly maglumaty deňeşdiriň. Netijäňizi ýazyp saklaň.
+::q CPU näme üçin gerek?
+A) Faýllary hemişelik saklamak
+B) Hasaplamalary ýerine ýetirmek *
+C) Internet baglanyşygyny dolandyrmak
+D) Ekranyň reňkini üýtgetmek
+::t Faýl ulgamlary
+Faýl ulgamy — diskiň faýllary we papkalary nähili tertipleýşi: her faýlyň ady, ýeri, ölçegi we esasy maglumaty ýatda saklanylýar. Windows-nyň esasy faýl ulgamy — {{NTFS}} (New Technology File System). Onuň iki uly artykmaçlygy bar: birinji — {{rugsatlar}} (permissions), ýagny her faýl we papka üçin "kim näme edip bilýär" gös-göni kesgitlenýär (muny Aý 2-de öwrenersiňiz); ikinji — ätiýaçlyk ýazgylary (journaling): NTFS her üýtgetmezden öň ýazgy sana "plan" ýazýar, şonuň üçin tok öçse faýl ulgamynyň gurluşy has gowy saklanýar. Bu maglumatyň özi hemişe goralýar diýmek däl. NTFS has uly faýllary (4 GB-dan uly) goldaýar we "sparse file", "compression" ýaly aýratynlyklary bar.
+
+{{FAT32}} — 1990larda döredilen köne ulgam. Gowumlygy: islendik enjamda — kameralar, telewizorlar, oýun konsollary — okalýar. Çäklendirmesi: bir faýl 4 GB-dan uly bolup bilmeýär (ýagny uzyn wideony flaşka göçürip bolmaýar), rugsatlar bilen işlemeýär, ýykylyk ätiýaçlygy ýok. {{exFAT}} — Microsoft-yň aňsat goldawly täze ulgamy: FAT32-niň her enjamda açylýan gowumlygyny saklaýar, ýöne 4 GB çäklendirmesini aýyrýar — şonuň üçin uly flaşkalar üçin ýygy saýlanýar. Agzalyk: enjam üçin "birinji saýlaw" FAT32, uly faýllar üçin exFAT, uly diskler (esasy diskiňiz) üçin NTFS. Formatlamak diňe faýl ulgamyny "aýyrýar" — maglumaty däl, ýöne formatlamagyň "Quick format" we "Full format" görnüşi bar: ilki diňe ulgamy pozýar, ikinjisi hemmesini barlaýar.
+::p Amaly: Disk formatyny gör
+1. Disk Management açyň (Win+R → diskmgmt.msc ýa-da sag basyň Start → Disk Management).
+2. Aşakdaky disklere serediň: her bölümiň "File System" sütuninde NTFS/FAT32/exFAT görkezilýär.
+3. C: diskiň häzirki faýl ulgamyny we göwrümini ýazyň.
+4. USB flaşka bar bolsa, ony goýuň we onuň hem faýl ulgamyny barlaň. Netijeleri deňeşdiriň: flaşkaňyz NTFS mi ýa-da FAT32?
+::q NTFS-iň esasy artykmaçlygy?
+A) Diňe 4 GB-a çenli faýllar
+B) Rugsatlar we uly faýllar *
+C) Diňe flaş diskler üçin
+D) Internet tizligi
+::t Gizlin we ulgam faýllary
+Windows-da faýllaryň "atributlary" bar — ularda kiçi baýdaklar (flag). Iň möhüm ikisi: {{Hidden}} (gizlin) we {{System}} (ulgam). Windows näme üçin gizleýär? Sebäbi şol faýllar ulgamyň işlemegi üçin zerur, ýöne adaty ulanyjy üýtgetse ulgam ýykylyp biler. Mysal: C:\Windows\System32 içindäki DLL faýllary, pagefile.sys (saýlaýyn ýat faýly), hiberfil.sys (uýku faýly) — hemmesi System atributly. Gizlin faýllary görmek üçin iki ýol bar: File Explorer-de View → Show → Hidden items bellik goýuň (ýöne System faýllary henizem görünmeýär) ýa-da CMD-de dir /a:h buýrugy. dir /a:s System atributly faýllary görkezýär, dir /a:hs bolsa hem Hidden, hem System atributly faýllary görkezýär. Netije: gizlin faýly görmek — ony üýtgetmäge rugsat bolmagynyň görnüşi däl. "Show hidden files" açylandan soň C: diskiňizde "ProgramData" ýaly gizlin papka görüne — şunda programmalaryň umumy sazlamalary saklanýar.
+::p Amaly: Gizlin faýllary tapyň
+1. File Explorer → View → Show → Hidden items açyň.
+2. C:\Users\<Adyňyz> ýoluna geçiň we gizlin papkalar görünýärmi (mysal: AppData) diýip barlaň.
+3. Şol ýerde CMD açyň we dir /a:h ýerine ýetiriň — setirlerde faýlyň ady, ölçegi we <H>, <S> harplary bilen atributlary görüne.
+4. Ýazyň: haýsy faýllar gizlin (ýa-da ulgam) we haýsy sebäpden — ýöne olara dokunmaň.
+::q Gizlin faýllary görmek üçin näme etmeli?
+A) Kompýuteri täzeden başlatmak
+B) File Explorer-de Hidden items görkezmek *
+C) Antivirus öçürmek
+D) Internet öçürmek
+::t Windows gurallary: dolandyryş edilýär
+Windows-da hasaba alnan dürli gurallar bar, her biri bir mesele üçin. {{Task Manager}} — işläp duran programmalary, prosesleri we resurs ulanylyşyny (CPU, RAM, Disk, Network) gözegçilik etmäge we duruzmaga gural; ussatlaryň ilkinji ýurdur. {{System Information}} (msinfo32) — enjamlyk hasabaty: prosessor, RAM, wersiýa, BIOS maglumaty. {{Device Manager}} (devmgmt.msc) — enjamlar we olaryň drajwerleri; sary utanç üçbölegi görseňiz drajwer näsazdyr. {{Disk Management}} (diskmgmt.msc) — diskler, bölümler we harplar. {{Event Viewer}} (eventvwr.msc) — ulgam "günligi": näme boldy, näme näsaz boldy, haýsy programma ýalňyş döredi. {{Resource Monitor}} (resmon) — proseslerin haýsy faýla, haýsy tor salgysyna garamalygyny görkezýär — "kim nämäni gijikdirýär?" soragynda goldaýjy. Bu gurallaryň ählisini Win+R penjiresinden açyp bolýar. Hasaba almak üçin: ussat "çykyş ýoly" (troubleshooting) diýende ilki ol ýerde mesele bolan ýeri tapýar, soň düzetýär.
+::p Amaly: Gurallary açyň we deňeşdiriň
+1. taskmgr bilen Task Manager açyň: Processes tabyny synlaň — CPU, Memory, Disk sütünleriniň haýsynda ýokary gös-göni görýärsiňiz.
+2. msinfo32 bilen System Information açyň: OS wersiýasy, enjamlyk modeli, RAM göwrümini ýazyň.
+3. eventvwr.msc bilen Event Viewer açyň: Windows Logs → Application → soňky bir "Error" ýazgysyny açyň we onuň "Source" we "Event ID" atributyny okaň.
+4. resmon bilen Resource Monitor açyň: Disk bölüminde haýsy proses işleýändigini synlaň.
+::q Task Manager näme görkezýär?
+A) Diňe internet tizligi
+B) Işläp duran programmalar we resurs ulanylyşy *
+C) Diňe gizlin faýllar
+D) E-poçta hatlary
+::c
+taskmgr => Task Manager açmak (Ctrl+Shift+Esc hem bolýar)
+msinfo32 => System Information açmak
+systeminfo => CMD-de giňişleýin ulgam maglumatyny çap etmek
+diskmgmt.msc => Disk Management açmak
+eventvwr.msc => Event Viewer — ulgam günligi
+resmon => Resource Monitor — prosesleriň haýsy faýla garamalygyny görmek
+dir /a:h => Papkadaky gizlin faýllary sanamak
+::w PC näme üçin haýallaýar?
+Ýygy sebäpler zynjyry: birinji — Startup-da (awtoýükleniş) köp programma: her biri açylyşda resurs alýar. Ikinji — RAM doly bolany üçin Windows "saýlaýyn ýat" (page file) ulanylýar, ýagny SSD/HDD RAM-yň ýerine işleýär, bu bolsa onyňlaýyn gijikdir. Üçinji — disk diýen ýaly doly: SSD-da goşmaça ýer az bolsa, ýazgy-yzlamak haýallaýar. Dördünji — erbet proses ýa-da wirus aýlawda işleýär. Barlag tertibi: Task Manager → Startup tab (gereksizleri Disable), soň Performance (RAM ýakyn 100%?), soň Processes (haýsy proses ýokary?).
+::w RAM ulanylyşy näme üçin ýokarlanýar we 100% näme diýmek?
+Her açyk programma we brauzer taby RAM-da ýer alýar — bu gowulaýyş, däl ýykylyk. Windows bosylanda hem RAM-y doldurýar (kesheda ýat: SuperFetch/SysMain), ýöne zerur bolsa ýatyrylýar. Problem 90-100%-e golaýlanynda başlaýar: Windows indiki zatlary ýazmagyň gijikmeginde, saýlaýyn ýat artýar, PC "durnuk" bolýar. Sebäp: bir programma "ýat syzýar" (memory leak) — alýar ýöne yzyna bermeýär. Tapmagy üçin: Task Manager → Memory sütuni (azalan tertipde) we "Commit charge".
+::w Disk ulanylyşy näme üçin 100% bolýar we näme etmeli?
+"100%" — diskiň ähli ýüzleýişi zähmet işleýär, garaşyzlygy has gowy görkezýär: çykyş wagty (active time) 100%-e barýar. Kökler: Windows täzelemelerinde (svchost ýagdaýy), antivirus tolkunly skanynda (MsMpEng), RAM doly bolup Windows page file-y gatnaşanda, ýa-da bir programma gaty köp faýl göçürýändir. Barlag: Task Manager → Disk sütuni → gowrak gijikdirýän prosesi tapyň → prosesi duruzup netijäni synlaň. HDD bolsa "fragmentasiýa" hem sebäp bolýar: Defragment and Optimize Drives (dfrgui) gurahy bilen birlegiňizi üçin nähili optimizasiýa gowydygyny barlaň (SSD-de "Optimize", HDD-de "Defragment").
+::w Enjam düýpli synanyşanynda näme göz öňünde tutmaly?
+Tejribe: kompýuteriň açylyşy gijikdir bolsa, ilki garaň Startup (gurak programmalary), soň RAM, soň Disk. "Her ýyly damjalarda bir-bir" hasabatyny ýazyň: problema nämeden indi düzeldigini gözläň. Köplenç RAM goşmak ýa-da SSD çalyşmak iň gymmat amal bolsa-da, enjamlyk goldaýjyň tarapdan çäklendirme bar (maksimum RAM göwrümi, boş M.2 ýeri bar-ýok).
+::x
+Enjam barlagy (CMD-de):
+systeminfo | findstr /B /C:"OS Name" /C:"OS Version" /C:"Total Physical Memory"
+wmic cpu get name,numberofcores,numberoflogicalprocessors
+wmic os get totalvisiblememorysize,freephysicalmemory
+wmic diskdrive get model,size,status
+::n Ýadyňyzda saklaň: "GHz ýokary = her zat tiz" däl. Progragrammaň kody ýalaňaç (single-thread) bolsa, bir ýadroň tizligi (GHz) örän möhüm; köp ädimli hasaplamalar bolsa ýadro sany öňdebaryjy.
+
+@@Faýl dolandyryşy we atributlar||Faýllary dörediň, göçüriň, geçiriň we pozuň; atributlaryň we giňeltmeleriň näme edýändigini düşünıň.
+::t Döretmek, göçürmek, geçirmek, pozmak: tapawut nämende?
+Dört esasy amal: {{döretmek}} (create), {{göçürmek}} (copy), {{geçirmek}} (move), {{pozmak}} (delete). Göçürmek (copy) — faýlyň doly nusgasyny başga ýerde döredýär: iň soňunda iki ýerde hem bir meýilnama bardyr; göni adyň bilen (aynysy) göçürilse, ýagdaýlaryň biri üýtgedilse, iň soňynda ikisi-de garaşsyz üýtgeýär. Geçirmek (move) — faýlyň ýerini üýtgedýär: bir ýerde alynýar, beýleki ýerde ýatyrylýar; faýl bir diskiň ýekezesinden beýlekisine geçirilýän bolsa, göni göçürilip, soň başga ýerde pozulýar. Pozmak: Grafik interfeýsde (Delete basylylanda) faýl "Recycle Bin" (Gaýtawul gapysy) ýa-da "Gutaran gap" (öçülen zat gowşyk) gälimek bilen goýberilýär — soň dikeldip bolýar. CMD-de {{del}} we {{rd}} buýruklary Güvenli delete: onlar Recycle Bin-e iberenok, göni pozýarlar — şonuň üçin seresap boluň. Umumy düzgün: gowy maglumatynyz bar bolsa, ilki başga ýerde göçürip, soň pozuň.
+::p Amaly: Faýl amallary (CMD-de hem-de Explorer-de)
+1. CMD-de: mkdir Test — Test papkasyny dörediň; echo hello > Test\a.txt — a.txt dörediň.
+2. copy Test\a.txt Test\b.txt — b.txt nusgasyny dörediň; dir Test bilen ikisini hem görüň.
+3. move Test\b.txt Test\c.txt — ýerini we adyny üýtgediň (move ady hem üýtgedýär); dir bilen barlaň.
+4. Explorer-de a.txt-i sag basyň → Delete basyň; soň Recycle Bin-i açyp ony dikeldiň (Restore).
+::q del buýrugy näme edýär?
+A) Faýly Recycle Bin-e iberýär
+B) Faýly hemişelik pozýar (Recycle Bin-siz) *
+C) Faýly gizleýär
+D) Faýly göçürýär
+::t Faýl giňeltmeleri: näme we näme üçin howply
+Giňeltme (extension) — faýl adyň soňky bölegi: {{.txt}} tekst, {{.jpg}} surat, {{.mp4}} wideo, {{.exe}} programma, {{.bat}} skript, {{.docx}} Word resminamasy. Windows haýsy programma bilen açarjak bolsaňyzy şundan bilýär (file association). Windows adatça giňeltmeleri gizleýär — bu "güýçli" we howlyly ýagdaý: goý, bir wirus photo.jpg.exe diýlip atlandyrylar (iň soňky .exe ony programma edýär), ýöne gizlin giňeltmä göz öňünde saklanýar diňe "photo.jpg" görünýär, ulanyjy surat hasaplap basýar we wirus işleýär. Şonuň üçin: View → File name extensions açyň we diňe bilýän giňeltmäni işlediň. Beýleki seresaplyk: .bat, .vbs, .ps1, .scr hem programma işletýär. Giňeltmäni üýtgetmek faýlyň görnüşini däl, diňe "Windows haýsy programma bilen açýar" hukugyny üýtgedýär — tekst faýlyny .jpg etseňiz, onuň içindäki tekst surata öwrülmeýär.
+::p Amaly: Giňeltmeleri gör we synanyşyk
+1. File Explorer → View → File name extensions açyň.
+2. Downloads papkaňyza giň, birnäçe faýlyň hakyky giňeltmesini ýazyň (mysal: report.pdf, setup.exe, photo.jpg).
+3. Notepad-de tekst ýazyň we "surat.jpg" hökmünde ýazdyryň; soň ony açmaga synanyşyň — näme bolýar? (Brauzer ýa-da surat guraly ýalňyş berýär, sebäbi içinde tekst bar).
+::q photo.jpg.exe faýly näme?
+A) Surat
+B) Programma (ýerine ýetirilýän) *
+C) Tekst faýly
+D) Klasör
+::t Atributlar: Hidden, System, Read-only, Archive
+Atributlar — faýl başlygyndaky kiçi baýdaklardyr (0/1 bit). Windows-da görnüşleri: {{H}} (Hidden) — adatça göz öňüne görünmeýär (Rec Bin-de görmek üçin Explorer-de "Hidden items" gerek); {{S}} (System) — faýlyň ulgam üçin zerurdygy, üýtgetmezligi gynanýar; {{R}} (Read-only) — faýlyň mazmunyny ýazyp ýa-da pozup bolmaýar (Delete hem "Access denied" berýär); {{A}} (Archive) — "ätiýaçdan soň üýtgedildi" diýen bellik; ätiýaç gurallary ony görüp faýly goşýar. Atributlar dir /a:h ýa-da attrib buýrugy bilen görülýär we attrib +h ýa-da attrib -h bilen goýulýar ýa-da aýrylýar. Netijä häsiýet: atribut faýlyň ýerini we mazmunyny däl, diňe "Ýagdaý" üýtgedýär. Howpsuzlyk agzybirligi: wiruslar faýllaryň H we S atributyny goýyp, göz öňünden gizleýär — şonuň üçin attrib -h -s -r /s /d enjamly ýolladylan "aýagyz lukmanlyk" däl-de, esasy arassalaýjy enjam bolup durýar.
+::p Amaly: Atributlary görmek we üýtgetmek
+1. Test.txt faýly dörediň we içine birzat ýazyň.
+2. attrib Test.txt — häzirki atributlary görüň (çykyşda "R", "H", "S" harplary hökmünde).
+3. attrib +h +r Test.txt — haýsy bolsa-da Explorer-de görünmeýändir; dir /a:h bilen barlaň.
+4. Test.txt-i pozmaga synanyşyň — näme habar berýär? (Read-only sebäpli).
+5. attrib -h -r Test.txt bilen yzyna aýryň we pozuň.
+::q Read-only atributy näme edýär?
+A) Faýly gizleýär
+B) Üýtgetmäge rugsat bermeýär *
+C) Faýly pozýar
+D) Faýly internete iberýär
+::c
+dir => Faýllary we papkalary sanamak (giňeltmeleri hem görkezýär)
+mkdir Test we md Test => Papka döretmek
+copy a.txt D:\ => Faýly D:-a göçürmek
+xcopy a.txt D:\ /I => Köne bolsa göni ýazmak (soraman)
+move a.txt Test => Faýly Test-e geçirmek (ady hem üýtgedýär)
+ren a.txt b.txt we rename => Adyny üýtgetmek (ýoly üýtgetmeýär)
+del b.txt => Faýly pozmak (Recycle Bin-den gaýdyb bolmaýar)
+rd /s /q Papka => Papkany we içindäkilini pozmak
+attrib => Atributlary görkezmek/üýtgetmek
+::x
+attrib +h +s Secret        # gizlin + ulgam
+attrib -h -s Secret        # yzyna alyň
+attrib +r result.txt       # diňe okalyjy
+attrib -r result.txt       # ýazyp bolýan
+dir /a:h                   # gizlinleri sanamak
+dir /a /o:n                 # doly sanaw, ady boýunça tertiplemek
+::w Faýl näme üçin pozulmaýar (Delete şowsuz)?
+Üç esasy sebäp: birinji — faýl açyk we programma ony ulanýar (Excel, antivirus); ýapyp synanyşyň. Ikinji — Read-only atributy bar; attrib -r bilen aýryň. Üçinji — rugsat ýok ("Access Denied"); basga eýe ýa-da System faýly bolup biler. CMD-ni administrator hökmünde açyň ýa-da eýeçiligi (ownership) almagy öwreniň (Aý 2-de). Beýleki görnüş: faýl ady "nädogry simwol" (ýaly 260 simwolden uzyn ýol) bolsa — kyn bolup biler; ýoluň gysgaýdyny ulanmaly.
+::w Access Denied näme üçin peýda bolýar?
+Windows her faýl hereketinden öň "kimdir" we "rugsady bar-ýok" diýip barlaýar: SACL we DACL mehanizmi. Siziň hasabyňyz şol faýlyň eýesi ýa-da rugsat sanawynda ýok bolsa, Access Denied. Çözgütler: administrator hukugy bilen işlemek, faýlyň eýesine ýüz tutmak, ýa-da rugsat goşmak (Aý 2 icacls bölümi). Netije: Access Denied — hüjüm däl, goraýjy galkan.
+::w Wirusdan soň faýllar näme üçin ýitýär?
+Köp ýagdaýda faýllar pozulanok. Wirus her papkada we faýlda H we S atributlaryny goýýar, şeýle hem öň ady şol faýllaryň ýerinde gysgaýadyň (shortcut) döredýär. Ulanyjy "Papkam ýitdi!" diýse-de, aslynda diskde saklanyp durýar. Dikeldýiş: CMD-de disk harpy (mysal F:) we attrib -h -s -r /s /d F:\*.* — ähli faýllar yzyna görüner. Soň wirusyň gysgaýadylaryny (.lnk) aýryň.
+::w Faýl "özbaşdak" üýtgeýär?
+Syn: Read-only galkynda ýa-da rugsatlarda garaşsyz üýtgeşiklik bar bolsa — synçy syn goýuň. Öň sabyk: "küşt" (sync) gurallary (OneDrive, Google Drive) bulutdan täze nusga getirýär; ýa-da programma faýly ýazýarkaň ýazýar. File Explorer-da "Date modified" üýtgeşigini barlaň.
+
+@@CMD ussatlygy||Klawiatura bilen geziň, faýl tapyň, programmalary we ulanyjylary dolandyryň, gurallaryň güýjüni açyň.
+::t CMD nähili işleýär we nawigasiýa
+CMD (Command Prompt) — tekst esasyly "buýruk derýasydyr" (command interpreter): cmd.exe her buýruk setirini okap, programma ýa-da ulgam wezipesini ýerine ýetirýär. "Derýa" ulgam görnüşinde: siz "cd C:\Users" diýýärsiňiz, o ýere geçýär. Esasy nawigasiýa buýruklary: {{cd}} (change directory) — geçmek: cd .. bir ýokary gider, cd \ kök goýberýär, cd /d D:\Games beýleki diski hem geçýär (d: hem bolýar); {{dir}} — sanaw: dir /a ähli faýllary (gizlinleri hem) görkezýär, dir /s ýalaňaç papkanyň ähli içindäkileri, dir | more sahypalaýar; {{tree}} — papka gurluşyny agaj görnüşinde; {{where}} — programma ýerini tapýar. Gözleg we gaýtarmak: doslaryň içindäki ýazgylar (stdout) uryssy bilen başga programma iberip bolýar (mypipeline): tasklist | findstr notepad.
+::p Amaly: CMD nawigasiýasy
+1. CMD açyň we cd C:\Users ýerine ýetiriň, soň cd .. bilen ýokary galyň.
+2. dir /a | more bilen sahypalaň; Space bilen dowam edip, Ctrl+C bilen duruzuň.
+3. tree C:\Windows\System32 /f > systemtree.txt — gurluşy faýla ýazyň (uly boljak, garaşyň).
+4. where notepad we where cmd — notepad.exe we cmd.exe ýerlerini tapyň.
+::q cd buýrugy näme edýär?
+A) Faýl pozýar
+B) Papkany üýtgedýär *
+C) Programmany duruzýar
+D) IP görkezýär
+::t Proses dolandyryşy: tasklist we taskkill
+Proses — işläp duran programmanyň ýa-da hyzmatyň (service) göni instansiýasy. Her prosesiň {{PID}} (Process ID) — unikal belgisi bar; bir programmada birnäçe proses bolup biler (mysal: her Chrome taby aýratyn proses). {{tasklist}} ähli prosesleri gösterýär; has görnüşli: tasklist /v (detal) we tasklist /svc (proseslerin hyzmat bilen baglanyşygy). {{taskkill}} duruzýar: /im (image name) ady bilen, /pid belgi bilen, /f mejbury (/f soraýan programmynyň gowşak "ýap bolýar" soragyny ýaly). Bilmedik prosesi duruzmaň — Windows prosesi bolsa ulgam işlemezligi mümkin. Gözegçilik üçin: tasklist her 5 sekuntda gaýtalap görüň (watch deň gural ýok, ýöne loop bilen).
+::p Amaly: Prosesi tapyň we duruzuň
+1. Notepad açyň; CMD-de tasklist | findstr notepad ýerine ýetiriň — PID belgisini ýazyň.
+2. taskkill /pid <PID> /f bilen mejbury ýapyň (ýa-da taskkill /im notepad.exe /f).
+3. netstat -ano | findstr LISTENING bilen diňläp duran portlary görüň we şol portyň PID-sini okaň.
+::q PID näme?
+A) Faýl ady
+B) Prosesiň unikal belgisi *
+C) Disk ady
+D) Ulanyjy paroly
+::t Ulanyjy dolandyryşy: net user, net localgroup
+Her adamyň Windows-da {{ulanyjy hasaby}} (user account) bar: ady, UID, ätiýaçlyk bilgileri we görnüşi (Standard/Administrator). {{net user}} — bu hasaplary CMD-den görýär we düzýär: net user (sanaw), net user ady (hasabyň düýpli maglumaty), net user student1 Pass123 /add (döretmek). {{net localgroup}} — toparlary (Administrators, Users) dolandyrýar: kimdir kime degişliligi. Netijä täsir: ähli bu işler administrator hukugyny talap edýär — CMD "Run as administrator" bilen açyň. Parol syýasaty: /passwordchg:yes, /expires:never ýaly goşmaça görnüşler hem bar. Hasabat üçin we gözegçilik üçin: net accounts (parol syýasaty) hem peýdaly.
+::p Amaly: Ulanyjylary gör we hasaba al
+1. CMD-ni administrator hökmünde açyň (sag basyň → Run as administrator).
+2. net user — ähli hasaplary görüň; net user Administrator — onuň ýagdaýyny okaň (Active: Yes/No).
+3. net localgroup administrators — kimin administratordan bar?
+4. net user student1 Pass123 /add we net localgroup administrators student1 /add — täze admin hasaby dörediň (soň /delete bilen aýyryp görmäge ýaly).
+::q net user näme üçin gerek?
+A) Internet tizligini ölçemek
+B) Ulanyjy hasaplaryny dolandyrmak *
+C) Faýl göçürmek
+D) Disk formatlamak
+::c
+cd /d D:\Data => Disk + papka geçişi
+dir /a /s /o:d => Sanaw: gizlinler hem, sortlaýyn
+tree C:\Test => Papka agajy
+where chrome => chrome.exe ýerini tapmak
+tasklist /svc => Hyzmatlar bilen proses sanawy
+taskkill /pid 1234 /f => PID boýunça mejbury duruzmak
+net user student1 * /add => Parol soraýan hasap döretmek
+net localgroup administrators => Adminler sanawy
+::w Proses näme üçin täzeden başlaýar?
+Diňe prosesi duruzduňyz — ýöne bir zat ony ýene işleýär: ulgam hyzmaty (service), Task Scheduler (Meýilnamaçy) tabşyrygy, Registry-da Run açary ýa-da gözegçilik edýän programma (wirus hem şonuň ýaly). Ýöneleý iş: zapuskçyny tapyň: Task Manager → Details → "Open file location", Autoruns guraly, ýa-da Task Scheduler. Iň soňy proses faýlyny aýryň — ýogsam täzeden gaýdyp gelýär.
+::w Admin rugsaty näme üçin gerek?
+Belli hereketler ulgamyň doly üýtgeşmegini talap edýär: ulanyjy döretmek, hyzmaty duruzmak, Registry ulgam bölümini üýtgetmek. "Run as administrator" — siziň şol täsirde "ýokarylaýdyrýan" (elevated) işleýändigiňizi aňladýar; UAC penjiresi şuňa gös-göni tassyklaýar. "Run as administrator" diňe CMD üçin däl — islendik programma üçin hem bolýar (sag basyň).
+::w taskkill näme üçin şowsuz bolýar (ERROR)?
+Sebäpleri: (1) administrator hukugy ýok (Access Denied), (2) ulgam prosesi goralan (Protected Process Light), (3) ady ýa-da PID nädogry, (4) /f goýmanlyk — programma ýapylmagy ret edýär. Barlag: tasklist-de adynyň bardygyny barlaň, administrator CMD açyň, /f goşuň.
+::w cmd.exe vs PowerShell?
+CMD — köne ýöneleýiş (1987-den), işleýşi ýalaňaç, her esasy zat bar. PowerShell — .NET esasly has gowumly: obýektler bilen işleýär (tekst däl), skriptler güýçli. Aý 4-de PowerShell-i öwrenersiňiz.
+::x
+@echo off
+setlocal
+set "PID=1234"
+tasklist /fi "PID eq %PID%" | find "%PID%" >nul
+if %errorlevel%==0 (taskkill /pid %PID% /f) else (echo Proses tapylmady)
+endlocal
+
+@@Internet we tor esaslary||Kompýuteriň interneti nähili tapýandygyny, tor salgylaryny we nasazlyklary nähili gözlemelidigini öwreniň.
+::t IP salgysy: nirede we nädip işleýär
+{{IP}} (Internet Protocol) — her tordaky enjamyň salgysy, jaý belgisi ýaly. Häzir iki görnüşi bar: IPv4 — 4 san (0-255), mysal: 192.168.1.25; hemme salgylaryň tükenip barýandygy sebäpli, gaýdyp gelýän IPv6 — 8 topar, mysal: fe80::1a2b:3c4d. Öý torunda köplenç IPv4 ulanylýar. IP iki bölege bölünýär: tor bölümi (network) we enjam bölümi (host) — nämäniň-de goşulmagy {{subnet mask}} bilen kesgitlenýär: 255.255.255.0 bolsa, ilki üç san bir tor, soňky san enjamyň bellikidir. Ýerli torlarda "private" diapazonlar bar: 192.168.x.x, 10.x.x.x, 172.16-31.x.x — olar internetde ýönekeý ýygylyýar, router NAT arkaly "bir jemgyýetçilik" IP hökmünde çykýar. Iň ýakyn mysal: ipconfig ýazanyňyzda görýän IPv4 salgyňyz — routeriň size beren bellik. Statik IP — size hemişe şol salgy galar; DHCP — her gireninde täze bolar.
+::p Amaly: IP-ňizi we deňagramly maglumaty görüň
+1. ipconfig ýerine ýetiriň: IPv4 Address, Subnet Mask, Default Gateway ýazyň.
+2. ipconfig /all: DHCP Enabled, DHCP Server, DNS Servers setirlerini hem ýazyň.
+3. Seredip görüň: siziň IP-ňiz 192.168.x.x diapazondamy?
+::q IP salgysy näme?
+A) Faýl ady
+B) Tordaky enjamyň salgysy *
+C) Parol
+D) Programma wersiýasy
+::t DHCP: routeriň "salgyny paýlaýjy" işi
+{{DHCP}} (Dynamic Host Configuration Protocol) — routeriň ýa-da serweriň her tora goşulan enjama awtomatiki görnüşde IP, maska, gateway we DNS berýän gullugy. Indiki ýagdaý: enjam goşulýar → "berkararlyk" DHCPDISCOVER iberýär → router hyzmaty DHCPOFFER iberýär → enjam DHCPREQUEST tassyklaýar → router DHCPACK bilen "şol IP siziň" diýýär. Bellik: berlen IP "kiräýine" (lease) berilýär — möhleti geçse täzeden soraýar; şonuň üçin kompýuteriň IP-ňiz ýylda ýa-da her gaýtadanyňyzda üýtgep biler. Statik IP üçin: enjamyň ýagdaýynda IP-ni el bilen ýazýarsyňyz we DHCP öçýär (Aý 2-de amaly). Problem ýagdaýy: "DHCP alnok" ýa-da "APIPA salgysy" (169.254.x.x) görseňiz — enjam routerden jogap almady: kabel, Wi-Fi ýa-da router ýagdaýyny barlaň.
+::p Amaly: DHCP ýagdaýyny barlaň
+1. ipconfig /all: DHCP Enabled = Yes/No ýazgysyny tapyň; DHCP Server-ň adyňyzyň IP-si mydanna?
+2. ipconfig /release we ipconfig /renew bilen IP-ni täzeleip görüň (tor açyk bolmaly).
+3. Wireshark ýaly gural bilen DHCP paketlerini alýan bolsaňyz synanyşyk edip görüň (doňsuz).
+::q DHCP näme edýär?
+A) Faýllary gizleýär
+B) IP salgysyny awtomatiki berýär *
+C) Wiruslary tapýar
+D) Diski formatlaýar
+::t DNS: internetiň "telefon kitaby"
+{{DNS}} (Domain Name System) — domen adyny (google.com) IP-ä öwürýän ulgam. Adamlar "google.com" ýygy öwrenýärler, enjamlar bolsa 142.250.x.x bilen gürleşýärler; DNS arasyndaky çykyş. Işleýşi: brauzer google.com sorady → ilki PC-ň ýerli DNS keşine seredýär (ipconfig /displaydns) → ýok bolsa DNS serwerine iberýär (köplenç router 192.168.1.1, ol-da 8.8.8.8-a geçirýär) → DNS hierarhiýa boýunça jogap: Root → .com → google.com → IP. Netije: DNS haýal ýa-da nädogry bolsa — "internet ýok" görnüşinde hem bolup biler, ýöne ping 8.8.8.8 işleýär. Kompýuteriňizde DNS howpsuzlygy: DNS over HTTPS (DoH) — sazlama bilen DNS ýazgylaryň şifrlenen ýagdaýda gatnamagy.
+::p Amaly: DNS soragy we arassalamak
+1. nslookup google.com — yzyna gelen IP-ni ýazyň.
+2. nslookup google.com 8.8.8.8 — güýçli serwere iberip görüň.
+3. ipconfig /displaydns — ýerli DNS keşini görüň; ipconfig /flushdns — arassalaň.
+4. Google-iň IP-si bilen (https://142.250.80.46 diýýär ýaly) açyp synanyşyň — bolýarmy?
+::q DNS näme üçin gerek?
+A) Parol üýtgetmek
+B) Domen adyny IP-ä öwürmek *
+C) Faýl göçürmek
+D) CPU tizligi ýokarlandyrmak
+::t Gateway we marşrut: torlara gapy
+{{Gateway}} (şlýuz) — beýleki torlara (ýagny internete) gapy: ähli "daşary" trafik şonuň üsti bilen geçýär; adatça siziň router (192.168.1.1). Enjamyňyz "men google.com görmek isleýän" diýende, maglumat ilki gateway-e iberilýär. Her "ädim" (hop) paketiň aragatnaşyk nokady. {{tracert}} (Windows-da) — paketiň ýoluny ädim ädim görkezýär: her "hop" 3 gezek ölçeýär (gijikme). Ilki router (1-nji hop), soň provider (2-3), soň hormatly google serwery (soňky). "Request timed out" görseňiz — şol ädimde ýaňlyyňyz ýa-da firewall jogap bermäge garaşsyz; öň bolan netijäni okaň. Netijä täsir: "birnäçe minut gijikme we her ädimde * * *" — tor näsazdyr; gowy netije bolsa gaty gowulaýyşyk bar.
+::p Amaly: Gateway we ýol barlagy
+1. ipconfig bilen Default Gateway alyň (mysal: 192.168.1.1).
+2. ping 192.168.1.1 — router bilen aragatnaşyk bar-ýok?
+3. ping 8.8.8.8 — internete çykyş bar-ýok?
+4. tracert google.com — ilki 3 ädimi ýazyň; "timed out" ädimi barmy?
+::q Gateway köplenç näme?
+A) Brauzer
+B) Router *
+C) Printer
+D) Antivirus
+::t HTTP we HTTPS: sahypa nädip geler
+{{HTTP}} (HyperText Transfer Protocol) — brauzeriň serwere "Sahypa ber" soragyny iberýän usuly: serwer HTML/CSS/JS iberýär. Netije gaty açyk: tordaky beýleki enjamlar (café Wi-Fi-de beýleki oturanlar, provider) göre bilýär. {{HTTPS}} — HTTP + TLS/SSL şifrlemesi: açylýan gatnaşykda sahypanyň hakykylygy tassyklaýan SSL/TLS şahadatnama (certificate) bar, maglumatlar iki tarap şifrleýär. Brauzerde gulpyň ýanynda "bağlanyşyk gowşak" diýilse — şifrsiz HTTP; "gulpyň bardygy" bolsa — HTTPS; "gazna belligi" (kalkan) — gaty ýokary goraýyş. Mişerek çak: HTTPS-e girensoň hem sahypanyň hakykylygyny barlaň — şifrlenme "hakyky däl sahypa" ýalňyşlygynyň öňüni almaýar (phishing-de hem HTTPS ulanylýar!).
+::p Amaly: HTTPS barlagy
+1. Brauzerde islendik bank/social media sahypasyna girmäň — ýöne salgy setirini ýazyň we gulpy ýagdaýyny barlaň.
+2. Sazlamada (mysal Chrome: Settings → Privacy and security → Security) "Always use secure connections" açykmy?
+3. https://httpvshttps.com diýýär ýaly deňeşdirme sahypalaryna serediň — şifrlenişden öň we soň.
+::q HTTPS-iň artykmaçlygy?
+A) Has haýal
+B) Şifrleme bilen howpsuzlyk *
+C) Diňe suratlar üçin
+D) Parol talap etmeýär
+::c
+ipconfig => IP, maska, gateway görkezmek
+ipconfig /all => DNS, DHCP, MAC bilen hemmesini görkezmek
+ipconfig /flushdns => DNS keşini arassalamak
+ping 8.8.8.8 -t => Dowamly synag (Ctrl+C duruzýar)
+tracert -d google.com => DNS-siz ýol barlagy (has tiz)
+nslookup -type=MX gmail.com => Poçta ýazgylaryny soramak
+pathping google.com => ping + tracert hybrid (gijikme statistika)
+::w Wi-Fi bagly, ýöne internet ýok — näme üçin we nähili tapylýar?
+Kompýuter routere ýetdi (Wi-Fi ýagtylygy ýokary), ýöne "beýik gijik" ýa-da hiç zat ýok. Tertipde üç synag: (1) ping gateway — router bilen aragatnaşyk; (2) ping 8.8.8.8 — internete çykyş (DNS gerek däl); (3) ping google.com — DNS. Netijä görä: 1 şowsuz = tor ýa-da router; 2 şowsuz = provider/router interneti ýok; 3 şowsuz = DNS mesele. Her birinde gijikme hem okaň (ms deňeşdir).
+::w ping işleýär, brauzer işlemeýär — näme üçin?
+ping 8.8.8.8 we ping google.com ikisem işleýär — ýöne sahypa açylmaýar: DNS däl; firewall brauzeri bloklaýar; proksi (proxy) ýalňyş sazlanyldy; ýa-da brauzerde "ýalan" (fake) saýlawlar bar. Synag: başga brauzer (Edge) açyň — işlese, Chrome sazlamalarynda reset.
+::w DNS meselesi näme üçin bolýar we nähili düzeldilýär?
+DNS serweri: nädogry ýazylan (ulanyjy el bilen ýazyp), işlemeýän, ýa-da haýal. Düzeltme: (1) ipconfig /flushdns (ýerli keş); (2) adapter sazlamalarynda "Obtain DNS server automatically" ýa-da 8.8.8.8/1.1.1.1 ýazmak; (3) routeri täzeden başlatmak; (4) "DNS hijacking" wirusy bar-ýok — antivirus barlagy.
+::w ping-den "General failure" ýa-da "Destination host unreachable"?
+General failure — kompýuteriň ýagdaýy näsaz (adapter öçük); Destination unreachable — ýol tapylmady: ýalaňaç subnet-daşy we gateway ýok; ýa-da haýsy enjamdan gelýän "unreachable" habary: enjamyňyzyň ýa-da routeriň. Marşrutlary barlaň: route print.
+::x
+Ulgamly tor barlagy (üç ädim):
+ping 192.168.1.1     # 1. gateway (tor içi)
+ping 8.8.8.8         # 2. internet (DNS gerek däl)
+nslookup google.com  # 3. DNS
+
+NETSH bilen statik IP (my sal):
+netsh interface ip set address "Ethernet" static 192.168.1.50 255.255.255.0 192.168.1.1
+netsh interface ip set dns "Ethernet" static 8.8.8.8
+::n Bellik: 8.8.8.8 (Google) we 1.1.1.1 (Cloudflare) — köp ulanylýan hasaba alnýan DNS serwerleri. Synagda "DNS-ni 8.8.8.8 et" diýilse, bu diňe barlag üçin — hemişelik sazlamanyňyzy bilen üýtgeşmeýär.
+
+@@Ulanyjylar we howpsuzlyk||Windows ulanyjylaryny, toparlaryny we faýl rugsatlaryny dolandyryň; UAC we "iň az hukuk" ýörelgesini öwreniň.
+::t Windows ulanyjylary we toparlar
+Windows-da her adamyň {{ulanyjy hasaby}} (user account) bar — şunda ady, UID (unikal belgi), ýoldan geçen parol we ätiýaçlyk maglumaty saklanýar. Hasabyň iki esasy görnüşi bar: {{Standard}} — programmalary ulanyp bilýär, ýöne ulgam sazlamalaryny üýtgedip, programma gurnap bilmeýär; {{Administrator}} — her zady edip bilýär: programma gurnamak, sazlamalary üýtgetmek, beýleki ulanyjylary dolandyrmak. Sebäbi: düýpli mesele — "hersi nähili göz öňünde saklaýar?" Tanyş dogry: häzirki Windows-da hasabyň administrator ýa-da däldigi (admin group-da ýa-da ýok) bilen bellenilýär. Administrator hemişe üýtgeşme hökmünde işleýär (UAC). Bulaşyk toparlary bar (Administrators, Users, Guests, Power Users, Remote Desktop Users) — topar "rollaryň ýygyndysy", bir hasap birnäçe toparda bolup biler. Smart hasabat: gündelik iş üçin Standard hasap, garaşsyz administrator hasaby diňe zerur işler üçin — şeýle howpsuzlyk ýokary.
+::p Amaly: Ulanyjy görnüşlerini we toparlary gör
+1. net user — ähli hasaplary görüň.
+2. net user %username% — öz hasabyňyzyň toparlaryny okaň ("Local Group Memberships").
+3. net localgroup administrators — kimin administratorlygy bar?
+4. Öz hasabyňyzyň administrator ýa-da Standard digini kesgitläň.
+::q Administrator näme edip bilýär?
+A) Diňe internete girmek
+B) Programma gurnamak we sazlamalary üýtgetmek *
+C) Diňe faýl okamak
+D) Hiç zat
+::t Rugsatlar (permissions): Read, Write, Modify, Full Control
+Rugsatlar — hasabyň ýa-da toparyň faýl/papka bilen näme edip bilýändigini kesgitleýän gurallar. Esasy setirler: {{Read}} — görmek we açmak (Read & Execute: programmany işledip bolýar); {{Write}} — faýl döretmek, üýtgetmek; {{Modify}} — okamak, ýazmak, pozmak (ýöne rugsatlary üýtgetmeýär); {{Full Control}} — ähli amallar we olara beýlekilere rugsat bermek. Oýlanyşyk: "Modify bilen Full Control arasyndaky tapawut" — Modify rugsatlary üýtgedip bilmeýär. Ýerde rugsatlar {{DACL}} (discretionary access control list) — ol siziň "kim näme edip bilýär" sanawy; ýöne gollanma daşarky ýagdaýda — {{Deny}} üýtgeşik bolup, hemişe {{Allow}}-dan ýeňýär. Gollanma: faýl "Properties → Security" tabynyňda ýa-da CMD-de icacls bilen görülýär/goýulýar.
+::p Amaly: Rugsatlary görüň we okaň
+1. Test papkasy dörediň: C:\RugsatTest.
+2. icacls C:\RugsatTest — çykyşy okaň: BUILTIN\Administrators:(OI)(CI)F — F = Full Control, (OI)(CI) = içindäki ösüşler miras alýar.
+3. Bir faýl dörediň we icacls <faýl> bilen deňeşdiriň.
+4. Explorer-de: sag basyň papka → Properties → Security → Advanced: "Owner" kim?
+::q Full Control näme berýär?
+A) Diňe okamak
+B) Ähli amallar (okamak, ýazmak, pozmak, rugsat üýtgetmek) *
+C) Diňe göçürmek
+D) Diňe adyny üýtgetmek
+::t UAC we "iň az hukuk" ýörelgesi
+{{UAC}} (User Account Control) — Windows-da "admin hukuklaryny öýjükli goýberýän" goraýjy: ulgam ýa-da programma üýtgeşik işleýän bolsa (ýa-da administratoryň administratorýan), gök-sary penjire " rugsat berýärsiňizmi?" diýip soraýar. Netijä täsir: UAC ýapmak howpsuzlygy peseldýär (malware işlänçä administrator hukugyny öz-özünden alýar). {{Least privilege}} — "her bir ýagdaýda gaty gerek ýa-da ýok zada" ýörelgesi: ulanyja diňe ýerine ýetirýän işi üçin gerek bolan rugsat beriň. Mysal: hasaba alynan programma "C:\Program Files"-a ýazyp bilmeýär (admin gerek), ýöne "C:\Users\<Ady>" ýazyp bolýar — şonuň üçin programmalar has gowulaýyşdy. Netije: köplenç "Access Denied" ýalňyş däl — goraýjy düzgün.
+::p Amaly: Least privilege synag
+1. C:\Program Files içinde synag.txt döretmäge synanyşyň — näme bolýar (admin talap edilýär)?
+2. C:\Users\<Ady> içinde dörediň — işleýärmi? Sebäbini düşündiriň.
+3. CMD-ni administrator hökmünde açyň we täzeden synanyşyň.
+4. UAC penjiresini näme üçin görýändigiňizi ýazyň (derýa üýtgeşme).
+::q Least privilege näme diýmek?
+A) Ähli hukuklary bermek
+B) Diňe zerur rugsatlary bermek *
+C) Ähli ulanyjylary pozmak
+D) Firewall öçürmek
+::c
+net user => Ulanyjylary sanamak
+net user student1 Pass123 /add => Hasap döretmek
+net localgroup administrators student1 /add => Admin etmek
+net localgroup administrators student1 /delete => Adminligi aýyrmak
+icacls D:\Data => Rugsatlary görkezmek
+icacls D:\Data /grant student1:R => Diňe Read bermek
+icacls D:\Data /grant student1:(OI)(CI)M => Modify + miras
+icacls D:\Data /remove student1 => Girişi aýyrmak
+takeown /f D:\Data /r /d y => Eýeçiligi almak (admin bilen)
+::w Papka näme üçin elýeter däl (Access Denied)?
+Sebäpler zynjyry: (1) siziň hasabyňyz şol obýektiň DACL sanawynda ýok; (2) başga ulanyjy eýesi (siz administrator bolsaňyz takeown bilen alyp bolýar); (3) Deny düzgüni bar (Allow-ňyz bar hem bolsa ýeňilýär); (4) ýol ýazgyda nädogry. Çözgüt: icacls /grant ýa-da eýeçilik, ýa-da administratordan rugsat soramak.
+::w Admin hukugy näme üçin talap edilýär (UAC)?
+Windows-a "zaýalanma" ýylyndan ýylyna peselýär: ähli ulgam ýakyn üýtgeşmeler (drajwer gurnamak, registry üýtgetmek, beýleki ulanyjy döretmek) administrator tassyklamagyny talap edýär. Bu goraýjy "barýer": malware administrator penjiresinden geçýär ýa-da geçmeýär.
+::w Rugsatlar näme üçin "gapma-garşylykly" görünýär?
+Windows rugsatlary jemleýär: siziň şahsy ýa-da topar (grup) gollanýan rugsatlaryň jemi; soňra has ýokary gatylykda Deny bar bolsa, ol hemmesini ýeňýär. Mysal: "Users: Read" + siz "Deny: Write" — netijede diňe okap bolýar. Netije: "Delete şowsuz" diýilende ilki Deny bar-ýok barlaň (Advanced → Effective Access).
+::w icacls netijesinde "Everyone:(F)" görsem?
+Her kimiň Full Control-y bar — bu gowy goraýyş däl. Synçy: cacls "C:\Secret" gollanýan rugsatlary gözden geçiriň; administrator administrator hökmünde "Inheritance" (miras) düzgünini gözden geçiriň — "Replace all child permissions" bilen indiki ýagdaýy çendik goýbermek bolýar.
+::x
+Amaly rugsat goýmak:
+icacls D:\Bolum /inheritance:r          # mirasy öçür (başlangyçdan)
+icacls D:\Bolum /grant "Administrators":F /grant "student1":R /remove "Users"
+icacls D:\Bolum /save acl.txt /t        # ätiýaç nusga al
+::n Bellik: /grant "student1":(OI)(CI)M — (OI)(CI) miras bellikleridir: täze döredilen faýllar we papkalar şu rugsaty göterýär. Sypdyrylan rugsat "kämil" bolýar — şonuň üçin papka gollanýan rugsatlary has gözegçilikde saklaň.
+
+@@Firewall we Defender||Windows firewall ýygylyk bilen nähili işleýändigini, Defender-iň nähili gorag edýändigini we programmalara tor rugsady nädip berilýändigini öwreniň.
+::t Firewall logikasy: düzgün esasynda garaş
+{{Firewall}} — tor trafigi bilen aragatnaşygy "garaş" hökmünde gözegçilik edýän goraýjy: her baglanyşyk hödürlenende düzgünler sanawyna seredýär — "rugsat" ýa-da "blok". Windows Defender Firewall üç profil bilen işleýär: {{Domain}} (iş torunda), {{Private}} (ýerli, isenýän tor), {{Public}} (café Wi-Fi ýaly açyk torlar) — her profiliň aýratyn düzgünleri we ýagdaýy bar. Düzgün üç görnüşde: {{Program}} (mysal: chrome.exe), {{Port}} (80, 443, 3389), {{Pre-defined}} (File and Printer Sharing). Her düzgün üç hem "tarf" bilen işleýär: {{Inbound}} (PC-e gelýän), {{Outbound}} (PC-den çykýan), hem-de UDP/TCP görnüşi. Windows-yň başlangyç syýasaty: girişleri köblenç bloklaýar, çykyşlara rugsat berýär (çykyşyň "ýylda" bolmak mümkinçiligi bar). Firewall-a gönükme: dürli profilleriň ýagdaýyny görmek we "doly bloklamak" üçin.
+::p Amaly: Firewall ýagdaýyny we profilleri gör
+1. netsh advfirewall show allprofiles — DOMAIN/PRIVATE/PUBLIC üç hem "State ON" ekenligini ýazyň.
+2. Windows Defender Firewall with Advanced Security açyň (wf.msc): sol panelde Inbound Rules / Outbound Rules.
+3. Gözlegde "File and Printer Sharing" düzgünleriniň haýsy profillerde açykdygyny görüň.
+::q Firewall näme edýär?
+A) Faýllary göçürýär
+B) Tor baglanyşyklaryny düzgünler boýunça barlaýar *
+C) CPU-ny sowadýar
+D) Parol üýtgedýär
+::t Giriş (Inbound) we çykyş (Outbound): iki ussatlyk
+{{Inbound}} — başga enjamlardan siziň PC-ňize gelýän trafik (sorag: "maňa baglanylýar"). Häzirki Windows-da çykanda köplenç "bloklanýar" başlangyç: programma kabul edilmäge islese — düzgün gerek. {{Outbound}} — siziň PC-ňizden daşara iberýän trafik (sorag: "men baglanylýaryn"). Kabalarda: programma internete girmäge islese, ilki gezek firewall penjiresi "Ýola berýärsiňizmi?" diýip soraýar — "Cancel" basylsa, Program Indiki wagta deny galkyny goýulýar. Gollanma: "Allow" diňe zerur bolanda beriň; köplenç "Block" hiç zat ýaramaz ýagdaýda amaly. Ykjam gatylyk: File and Printer Sharing (SMB, port 445) — açyk torlarda (Public) ýapmak gowy.
+::p Amaly: Programma üçin blok düzgüni döret
+1. wf.msc açyň → Outbound Rules → New Rule → Program → Next.
+2. chrome.exe ýolyny saýlaň → Block the connection → Next → üç profili saýlaň → Ady: "Block Chrome" → Finish.
+3. Chrome açyň we sahypa ýüklänligi görüň (işlemeýär).
+4. Düzgüni Disable/Enable edip netijäni synlaň; soň pozuň (Delete).
+::q Inbound trafik näme?
+A) PC-den çykýan
+B) PC-e gelýän *
+C) Diňe e-poçta
+D) Diňe USB
+::t Windows Defender: gural, tehnologiýa we ykjam garaşylyş
+{{Windows Defender}} (häzirki ady: Microsoft Defender Antivirus) — Windows-a gurlan antivirus. Iki esasy işleýşi bar: {{Real-time protection}} (taragolarda): faýl açylýarkaň ýa-da ýüklenýänkaň barlaýar — hiç programma gälimek bilen iň ýokary goraýyş. {{Taramak}} (scan): "Quick scan" (ýatda we başlangyç ýerlerde), "Full scan" (ählisi — gaty gijik), "Custom scan" (saýlanan ýer), we "Windows Defender Offline scan" (PC boot edip, wirus işleýän däl ýagdaýda — güýçli wiruslar üçin). Tapylanda: "Quarantine" (karantina — işlemez ýagdaýa geçirmek) ýa-da "Remove" (pozmak). Ussat garaşylyş: Protection history — näme tapdy, näme etdi; "Virus & threat protection settings" — "Cloud-delivered protection", "Automatic sample submission" (şübheli faýllary Microsoft-a ibermek). Gollanma: Defender öz-özünden "ýalňyş howp" (false positive) edip bilýär — öz döreden programmaňyz bloklanan bolsa "Allow" ediň.
+::p Amaly: Defender ýagdaýyny we taryhyny gör
+1. Windows Security açyň → Virus & threat protection: "No actions needed" ýa-da gyzyl habar görüň.
+2. "Protection history" → soňky ýazgylary açyň: haýsy faýl, haýsy häsiýet (Trojan, PUA), zyňy näme bolan (Quarantined).
+3. "Scan options" → "Custom scan" bilen Downloads papkanyzy barlaň.
+4. Settings-dä "Cloud-delivered protection" açyk-ýok?
+::q Defender howpy näme edýär?
+A) Öçürýär we unudýar
+B) Karantinä geçirýär *
+C) Internete iberýär
+D) Hiç zat etmeýär
+::c
+netsh advfirewall show allprofiles => Firewall ýagdaýyny görkezmek
+netsh advfirewall set allprofiles state off/on => Firewall-y öç/ aç (diňe barlag üçin!)
+wf.msc => Gök Firewall redaktory (GUI)
+Get-NetFirewallRule | ? DisplayName -like "*Chrome*" => PowerShell-de düzgün gözlegi (Aý 4)
+MpCmdRun -Scan -ScanType 3 -File C:\Test => CMD-den Defender bilen skan
+::x
+Chrome-y bloklamak (Outbound):
+wf.msc > Outbound Rules > New Rule > Program > C:\Program Files\Google\Chrome\Application\chrome.exe > Block the connection > Domain+Private+Public > "Block Chrome"
+
+Bir porty bloklamak (Inbound 3389 RDP):
+New Rule > Port > TCP 3389 > Block > Any
+::w Programmanyň interneti näme üçin ýok?
+Ilki Outbound Rules-e serediň: şol programma üçin "Block" düzgüni barmy? Ýa-da "Allow" gerek ýaly — ýöne ilkinji soragda "Cancel" basylylan: programma ýalňyz "ýada düşenok". Gollanma: programmanyň işleýän portyňy netstat -ano | findstr <pid> bilen tapyň, şol porta gözegçilik edýän düzgüni gözden geçiriň.
+::w Defender näme üçin faýllary "pozýar"?
+Faýl "malware" häsiýetine meňzeýär: imza (signature) ýa-da heuristik (şübheli hereket). Iki ýagdaý: hakyky howp ýa-da ýalňyş howp (false positive). Synanyşyk: Protection history-den faýly "Restore" ediň; "Exclusions" (goşmaça däl-de!) goşmaň — diňe hakyky howpsuz bolsa gerek bolsa gatyrma düzgüni sazlaň (Administrator hökmünde).
+::w Firewall näme üçin programma bloklaýar?
+Ilkinji port açylanda Windows "Windows Defender Firewall has blocked..." penjiresini görkezýär; ulanyjy Cancel basylanda, programma "ýylda" galyndy (ýöne esasy: tassyklama gälde görkezilýän profil üçin). Düzeltmek: şol programma üçin "Allow an app or feature" (GUI) ýa-da "New Outbound Rule".
+::w Programma "internet ýok" diýýär, ýöne örän gaty akylly sebäp?
+Proxy: Internet Options → Connections → LAN settings → "Use a proxy server" bellikli; ýa-da VPN ýa-da üýtgeşen DNS. Synanyşyk: başga tor (telefon hotspot) bilen synag — işlese, syýasat siziň toruňyzyň; "Netsh winhttp show proxy" hem barlamak.
+::n Sapak demonstrasiýasy üçin: Defender real-time protection-y öçüren bolsaňyz, sazlamany tapyň, ýagdaýy görkeziň, soň yzyna açyň (bu "uýan" garaşylma — Windows 10/11-da zyňy görmäge gowulaýyş). Kompýuteri goralmadyk goýmaň: hemişeýagşy.
+
+@@Amaly toraçylyk||Kompýuterleri LAN-a birleşdiriň, statik IP ulanyň, papka paýlaşmagy we kabul ediş düzgünlerini gurnuň.
+::t LAN: nähili birleşýärler
+{{LAN}} (Local Area Network) — ýakyn ýerde ýerleşen enjamlaryň toru (bir jaý, ofis, synp): enjamlar {{switch}} (kommutator) ýa-da {{router}} arkaly birikdirilýär. Arhitektura: her enjamyň iki salgysy bar — {{IP}} (logiki salgy) we {{MAC}} (fiziki, enjamda ösen); kompýuter "10.0.0.5 ýerde" ýazanda, ARP (Address Resolution Protocol) bilen MAC salgysyny sorap, çuňnur paket iberýär. Router işi: bir toruň (ýerli) beýleki tora (internet) geçirmek — "NAT" (Network Address Translation) arkaly ýerli private IP-lary bir public IP-a öwürýär. Siz gören "modem + router" gurşawy: modem provider bilen, router ýerli torda IP paýlaýjy we güýçli goraýjy.
+::p Amaly: Toruňyzda kim bar?
+1. arp -a — "gürleşen" enjamlaryň IP we MAC salgylaryny ýazyň.
+2. ipconfig bilen siziň IP-ňiz we maskaňyz: 192.168.1.x bolsa, arp -a sanawynda şol diapazondakylar görüner.
+3. ping 192.168.1.x (beýleki PC) — jogap alýar-ýok?
+::q LAN näme?
+A) Global internet
+B) Ýerli tor (ýakyn enjamlar) *
+C) Diňe Wi-Fi
+D) E-poçta serweri
+::t Statik IP vs DHCP: nähili sazlamaly
+{{DHCP}} — her goşulanda täze (ýöne wagtlaýyn) IP; {{statik IP}} — siz ýazýarsyňyz, üýtgemeýär. Haçan statik? Serwerler we paýlaşylan PC-ler: başga enjamlar hemişe şol IP bilen tapmaly. Mysal: paýlaşylan printer 192.168.1.50, fayl serweri 192.168.1.60. Sazlama tertibi (GUI): Settings → Network → Adapter properties → IPv4 → "Use the following IP address": IP, Subnet mask, Default gateway, DNS. KININ goýberme (netsh): netsh interface ip set address "Ethernet" static 192.168.1.50 255.255.255.0 192.168.1.1. Bellik: statik IP sazlamakda "DNS" hem ýazmaly — ýogsam adlar işlemeýär. Şol ýerde: statik we DHCP arka-planda — "reservation" (router-da IP-y MAC bilen baglamak) hemişeýagşy çözgüt: hem awtomatik, hem hemişe şol IP.
+::p Amaly: Statik IP sazlamak (ýazgy saklamak)
+1. Häzirki DHCP maglumatyňyzy ýazyň (ipconfig /all).
+2. Saýlanan IP: 192.168.1.50 (ýa-da router-da ulanmadyk), maska 255.255.255.0, gateway 192.168.1.1, DNS 8.8.8.8.
+3. Synag: sag basyň network icon → Open Network & Internet settings → Adapter properties → IPv4 → sazlama ýazgy.
+4. ipconfig bilen barlaň; ping 8.8.8.8 bilen interneti barlaň. (Yzyna geçmek: "Obtain automatically".)
+::q Serwerler näme üçin statik IP ulanýar?
+A) Has haýal bolmak üçin
+B) Beýlekiler hemişe tapyşy üçin *
+C) Wirusdan goramak üçin
+D) Elektrik tygamatlamak üçin
+::t Papka paýlaşmak: SMB, ýol we rugsat
+{{Paýlaşylýan papka}} (share) — beýleki PC-lerň görmäge we almak ýa-da ýazmak rugsady berýän papka. Windows-da iki derejeli rugsat: {{Share permissions}} (paýlaşyş düzgüni — "kim gireýär") we {{NTFS permissions}} (faýl ýagdaýy — "içinde näme edip bolar"); gowumlyky: iň gözegçi (most restrictive) ýeňýär. Şol ýerde: "Change" share + "Read" NTFS = netije "Read". Açmak ýollary: (1) Explorer-de \\192.168.1.50\Shared; (2) net use Z: \\192.168.1.50\Shared — Z: harpy "aýratyn disk" hökmünde; (3) map. Gollanma: şol PC-de ulanyjy hasaby bar bolmaly — bellik şol PC-da, ýagny "kimdir şol PC-da login" bolmaly; ýogsam "Enter network credentials" penjiresi çykýar.
+::p Amaly: Paýlaşmagy düşüň we baglanyň
+1. Bir PC-de: papkany sag basyň → Properties → Sharing → Share → "Everyone: Read/Write" ýa-da has seresap ulanyjy saýlaň.
+2. Advanced Sharing → Permissions → kim näme edip bilýär?
+3. Beýleki PC-de (ýa-da öz-özüňizde): Explorer-de \\192.168.1.50\Shared ýazyň.
+4. net use Z: \\192.168.1.50\Shared /persistent:yes — soň Z: görüne; net use Z: /delete bilen aýyryň.
+::q Paýlaşylan papka nädip açylýar?
+A) Diňe e-poçta bilen
+B) \\IP-salgy\PapkaAdy *
+C) Diňe USB bilen
+D) Brauzer bilen
+::c
+ping 192.168.1.50 -t => Dowamly synag (Ctrl+C duruzýar)
+arp -a => "Gürleşen" enjamlaryň IP/MAC sanawy
+net use => Häzirki baglanyşyklary görkezmek
+net use Z: \\192.168.1.50\Shared => Paýlaşyşy Z: hökmünde birikdirmek
+net use Z: /delete => Aýyrmak
+net view \\192.168.1.50 => Şol PC-de paýlaşylan sanawy görüň
+ipconfig /all => MAC (Physical Address) we DNS-i görkezmek
+::x
+Statik IP sazlamalary (mysal):
+IP address:      192.168.1.50
+Subnet mask:     255.255.255.0
+Default gateway: 192.168.1.1
+DNS:             8.8.8.8
+
+netsh interface ip set address "Ethernet" static 192.168.1.50 255.255.255.0 192.168.1.1
+netsh interface ip set dns "Ethernet" static 8.8.8.8 primary
+::w Kompýuterler biri-birini näme üçin görmeýär?
+Sebäpler: (1) dürli subnet (192.168.1.x vs 192.168.2.x) — olar aragatnaşyk gatnayar ýa-da router gerek; (2) Network discovery ýapyk (öý torunda açyk bolmaly); (3) network profile "Public" — keşikli goraýyş ýok; (4) firewall File and Printer Sharing-i bloklaýar; (5) başga PC-da häzirki SMB, discovery ýa-da firewall meselesi. SMB 1.0 köne we howpsuz däl — açmaň. Tertipde: ping synag → net view → discovery açmak → firewall seredip ýüz tutmak.
+::w Paýlaşylan papka näme üçin açylmaýar?
+"Enter network credentials": şol PC-da şol ulanyjy hasaby ýok ýa-da parol ýalňyş. "Access Denied": Share ýa-da NTFS rugsaty ýetirýänok — iň gözegçi ýeňýär: Share "Read/Write" ýöne NTFS "Read". "0x80070035": DNS ady (\\PC-NAME) işlemeýär — IP bilen synag; ýa-da bärdeki firewall/DNS meselesi. SMB 1.0 köne we howpsuz däl — açmaň.
+::w ping näme üçin şowsuz (timeout)?
+Nädogry IP / dürli subnet / kabel ýa-da Wi-Fi gowşak / ýa-da beýleki PC-ň firewally "File and Printer Sharing (Echo Request)"-i bloklaýar. Kabul ediji: firewall-da "File and Printer Sharing" düzgünini açyň (diňe Private profil üçin); test: arp -a — MAC salgy görünýärmi?
+::w Tor görnüşi "Public" bolsa näme bolýar?
+Firewall aýratyn gaty goraýyş: paýlaşyş, kabul ediş we görüniş hemme bloklanýar. Öýde: Settings → Network → Wi-Fi → "Private" saýlaň (işenýän). Bellik: "guest" (myhman) torlarda "Public" gaty gowy.
+::n Baglanyşyk barlagy: (1) ping IP, (2) arp -a, (3) net view. "Üç ädimli" usul meseläň nirededigini görkezýär.
+
+@@Regedit we Gpedit||Windows sazlamalarynyň saklanýan ýerlerini we çäklendirmeleri (policy) nähili goýulýandygyny öwreniň.
+::t Registry: Windows-yň "beyniniň" gurluşy
+{{Registry}} (regedit) — Windows sazlamalarynyň, enjam maglumatlarynyň we programma bellikleriniň iň gowy usulda saklanýan "baza". Gurluşy: {{açarlar}} (keys) we {{bahalar}} (values). Açarlar papka ýaly (we şol ýerde kiçik açarlar), bahalar — "Ady / Görnüşi / Maglumaty" üç sütun: REG_SZ (tekst), REG_DWORD (san, 32-bit), REG_BINARY, REG_MULTI_SZ (tekst sanawy). Esasy ýerdeşler (hives): {{HKLM}} (HKEY_LOCAL_MACHINE) — tutuş PC, ähli ulanyjylar; {{HKCU}} (HKEY_CURRENT_USER) — häzirki ulanyjy; {{HKCR}} — faýl/giňeltme gatnaşyklary; {{HKU}} — ähli ulanyjylar profili. Ýola ýazgy: HKLM\Software\Microsoft\Windows\CurrentVersion — guraw (path). HOWPSUZLYK: ähli üýtgetmezden öň File → Export bilen ätiýaç nusga alň! (ýa-da saýlanan açaryň sag basyň → Export). Ýykylyk ýagdaýy: açaryň "merkezi düýnügi" aýyrmak = ulgam işlemezligi mümkin — diňe üçin öwrenýän ýazgyňyzy üýtgediň.
+::p Amaly: Registry-ni "okuw" tertibinde açyň
+1. regedit işlediň (Win+R → regedit).
+2. Sol panelde HKLM we HKCU şahalaryna serediň — her biriniň içinde nähili açar gurşawlary bar?
+3. HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer açyň: içindäki bir bahanyň (Ady/Türki/Maglumaty) üç sütunyny okaň.
+4. File → Export bilen "Explorer" açarynyň ätiýaç nusgasyny Desktop-a alyň.
+::q Registry näme?
+A) Oýun
+B) Windows sazlamalarynyň bazasy *
+C) Antivirus
+D) Brauzer
+::t Group Policy: syýasat arkaly dolandyryş
+{{gpedit.msc}} (Local Group Policy Editor) — administratorlara "ulanyjylar näme edip bilýär" gatnashygy menýu görnüşinde gurmaga mümkinçilik berýän redaktor: mündarija: User Configuration (ulanyjy) hem Computer Configuration (kompýuter). Şahalary: Administrative Templates → System, Windows Components... Windows Home wersiýasynda ýok (þöne "LGPO" ýa-da Registry üýtgetmeleri bilen ýerine ýetirip bolýar). "Pod gapyr" (under the hood): gpedit-de goýulan sazlama Registry-a ýazylýar — şonuň üçin gpedit ýokda Registry-yň "syýasat" ýollaryndan (HKLM\SOFTWARE\Policies) göz geçirmek. Amaly: gpupdate /force — syýasatlary hemmelikden geçirmäge mejbury etmek; gpresult /h report.html — haýsy syýasatlar ulanylýar? hasabat.
+::p Amaly: gpedit we gpupdate
+1. Win+R → gpedit.msc: açylyp bilýärmi? (Windows Home bolsa ýok).
+2. User Configuration → Administrative Templates → System: "Prevent access to the command prompt" sazlamasyny saýlaň (diňe okaň, hiç zat üýtgetmäň!).
+3. CMD-de gpupdate /force we gpresult /r bilen "ulanylan syýasatlar" hasabatyny görüň.
+4. Registry-de HKLM\SOFTWARE\Policies-a serediň — boş ýaly?
+::q Group Policy näme üçin?
+A) Surat redaktirlemek
+B) Ulanyjy çäklendirmelerini dolandyrmak *
+C) Internet tizligini ölçemek
+D) Faýl göçürmek
+::t Çäklendirmeler: USB, Task Manager, Regedit
+Mundarija çäklendirmeler: (1) {{USB saklaýyşyny bloklamak}} — iki aýratyn usul:
+• Group Policy: Computer Configuration → Administrative Templates → System → Removable Storage Access → "All Removable Storage classes: Deny all access" (Enabled). Bu syýasat Removable Storage Access mehanizmi bilen işleýär we USBSTOR\Start-y göni üýtgetmeli däl.
+• Registry (başga usul): HKLM\SYSTEM\CurrentControlSet\Services\USBSTOR → Start=4 (disabled), 3 (enabled). Bu aýratyn usul. (2) {{Task Manager}}: User Config → System → Ctrl+Alt+Del Options → "Remove Task Manager"; (3) {{Registry redaktory}}: "Prevent access to registry editing tools"; (4) {{Control Panel}}: "Prohibit access to Control Panel". SEBÄBI: dolandyryjy gury, hasaba alnylyşy bolan synp, kafede PC. BERK (CRITICAL) düzgün: hemişe bir administrator hasabynyň "göçýän" (gpedit-de sazlamalary "Not Configured" ýa-da öçürmäge) bilen galyň — ýogsam öňüňiz göni Registry-ä girmäge mejbur bolýarsyňyz.
+::p Amaly: USBSTOR ýolyny okaň we düşündiriň
+1. regedit → HKLM\SYSTEM\CurrentControlSet\Services\USBSTOR açyň.
+2. "Start" bahasynyň häzirki bahasyny ýazyň: 3 = açyk, 4 = öçürilen (disabled).
+3. Deňeşdiriň: gpedit-de "Deny all access" Enabled bolsa, şu ýerde näme boljak? (gpedit häzirki Registry-a ýazýar).
+4. (Diňe okuw) gpedit-de syýasaty "Not Configured" etseňiz we gpupdate /force etseňiz — Start-de 3/4 galýar? Näme üçin (syýasatyň öňki ýazgysy ýatda galýar)?
+::q USBSTOR Start=4 näme diýmek?
+A) Açyk
+B) Öçürilen (disabled) *
+C) Diňe okamak
+D) Formatlamak
+::c
+regedit => Registry Editor açmak
+gpedit.msc => Group Policy Editor açmak
+gpupdate /force => Syýasatlary häzir ulanmak
+gpresult /h report.html => Hasabat (haýsy syýasatlar)
+reg export "HKCU\Software\Test" backup.reg => Ätiýaç nusga al
+reg import backup.reg => Nusgany yzyna goýmak
+::w Sazlamalar näme üçin gulply (grayed out) ýa-da "managed by your organization"?
+"Bu sazlama syýasat tarapyndan dolandyrylýar" — Local Group Policy ýa-da Domain GPO (iş torunda) şol opsiýany gurşawynda goýupdyr. Sazlama gulply ýagdaýda: syýasatny gözden geçiriň (gpresult), ýöne öýde diňe HKLM\SOFTWARE\Policies-den näme ýazylan görmek.
+::w Syýasat näme üçin ulanyjynyň üýtgeşiginden ýokary?
+Windows her gözleýişde (logon, gpupdate, her 90 min) syýasatlary täzeden goýýar: şonuň üçin ulanyjy "Properties → üýtgetmek" bilen goýan bahany syýasat yzyňa-ýza ýazýar. Şu sebäp: "her gezek öçürene garaşyp" ýalňyş — syýasatyň "Not Configured" ýagdaýyny gözden geçiriň.
+::w Çäklendirmeler näme üçin täzeden başladylandan soň hem galýar?
+Syýasatlar Registry-da (Policies düýnügine) hemişelik ýazylýar. Aýyrmak üçin: gpedit-de "Not Configured" ýa-da "Disabled" → gpupdate /force ýa-da logoff/logon. Registry-iň başga ýerlerini (USBSTOR gibi) el bilen "öçürilen" edeniňizde ýöne syýasat bar bolsa, ol yzyna ýazylýar.
+::w gpedit "This snap-in is not available"?
+Windows Home: gpedit ýok. Çözgütler: Registry-de HKLM\SOFTWARE\Policies ýollaryny el bilen düzmek (muny öwrendiňiz) ýa-da "Local Group Policy Editor" installer (häzirki Windows 11-da hem işleýär) — ýöne saýlan ýolda: Registry bilen hiç bir zat gpedit-den öňde däl.
+::n Esasy düzgün: Registry-de üýtgetmäň, ilki Export — her gezek. "Registry Cleaner" gurallaryny ulanyjyň gerek däl; Windows-dy ozy doly gowulaýyşýar.
+::x
+Registry syýasat ýollary:
+HKLM\SOFTWARE\Policies          # Kompýuter syýasatlary
+HKCU\Software\Policies          # Ulanyjy syýasatlary
+
+USB bloklamak (cmd, admin):
+reg add "HKLM\SYSTEM\CurrentControlSet\Services\USBSTOR" /v Start /t REG_DWORD /d 4 /f
+reg add "HKLM\SYSTEM\CurrentControlSet\Services\USBSTOR" /v Start /t REG_DWORD /d 3 /f
+
+@@BAT skript esaslary||CMD buýruklaryny faýla ýazyň — kompýuter siziň üçin gaýtalaýar; düzüň, üýtgeýän ulanyň, gijikmeleri tapmaly öwreniň.
+::t BAT faýly näme we nähili işleýär
+{{BAT}} (batch) faýly — .bat giňeltmeli adaty tekst faýly: içinde her setir bir buýruk ýa-da kommentariý. Windows ony açanyňyzda {{cmd.exe}} faýly okaýar we setirleri ýokardan aşak ýerine ýetirýär. Näme üçin peýdaly? (1) Gaýtalanýan işler: "her gün 10 faýly göçüriň" bir gezek ýazylýar, soň bir basyşda işleýär. (2) Birnäçe buýruk bir buýruk ýaly: cleanup + backup + report. (3) Başga kompýuterlerde hem işleýär (CMD bar bolsa). DURUZMAK (degmek): iki gezek basyş — ýerine ýetirilýär! "Diňe okamak üçin" açmak üçin sag basyň → Edit (Notepad-de açylýar). HOWPSUZLYK: bilmeýän .bat faýlyny internetden işletmäň — ol CMD-niň ähli güýjüne eýe: del, format, registry.
+::p Amaly: Ilkinji BAT
+1. Notepad açyň: @echo off ýazyň, soňra echo Salam, Dünýä! we pause.
+2. File → Save as: "salam.bat" (Save as type: All Files — öňünden "salam.bat.txt" bolup galmaly!).
+3. Faýla iki gezek basyň — penjirede "Salam, Dünýä!" görüne we "Press any key..." garaşýar.
+::q BAT faýly näme?
+A) Surat
+B) Buýruklary yzygider işleýän tekst faýly *
+C) Wirus
+D) Font
+::t Esasy buýruklar we @echo off syry
+{{echo}} — tekst çap edýär: echo Salam (tekst), echo. (boş setir). {{pause}} — "Press any key to continue..." bilen klawiş garaşýar — penjire hemen ýapylmaz. {{cls}} — ekrany arassalaýar. {{rem}} ýa-da :: — kommentariý (işlemeýän setir). {{@echo off}} — iň başda: buýruk setirleriniň özüniň görünmezligi üçin — diňe netijäni görürsüňiz; "@" bir setiriň däl-de, ähli setiriň ekrana çap edilmegini öçürýär. Iň gowumly gurluş: @echo off, soň ýerine ýetirilýän işler, soň netijäni görkezýän echo, soň pause. Başga gowy tejribe: setlocal we endlocal — üýtgeýänleriň ulgamda galyndy kalmaýan ýagdaýy.
+::p Amaly: echo, pause, cls, rem
+1. Skript ýazyň:
+   @echo off
+   rem Bu kommentariýa
+   echo ==== ISH BASLADY ====
+   echo.
+   echo 1-nji setir
+   cls
+   echo Ekran arassalanyndan soň
+   pause
+2. Işlediň we netijäni görüň: "cls" soň "Ekran..." göründimi?
+3. rem setirini öçürip işlediň — tapawudy görüň.
+::q @echo off näme edýär?
+A) Kompýuteri öçürýär
+B) Buýruk setirlerini gizläp, diňe netijäni görkezýär *
+C) Faýl pozýar
+D) Interneti kesýär
+::t Üýtgeýänler (variables): set we %
+{{Üýtgeýän}} (variable) — baha saklaýan "guty": set name=Student bilen goýulýar, soňra göteriş belgileri bilen ulanylýar: echo %name%. Näme üçin gerek? (1) Şahsyllaşdyryş: skript islendik ulanyjy ady bilen işleýär; (2) ýoldan geçen baha: set /p name=Adyňyzy ýazyň: (ulanyjynyň özü ýazýar); (3) okapy: set /a sum=5+3 (hasaplaýş). ÇÄKLENDIRMELER: setirde "name = Student" (boşluk) "name" -niň bahasyna " Student" goşýar — ähli zat "=" soň! Üýtgeýän adynda boşluk ýok; ulanylýan ýerde hem şol adyň takyk ýazylmagy gerek. mysal: set version=2 we echo Version %version% — dogry.
+::p Amaly: Üýtgeýänleri ulanyň
+1. set name=Student we echo Hello %name% — CMD-de synanyşyň.
+2. set /p city=Şäheriňiz: we echo Siz %city%-dan.
+3. BAT faýlynda: ýokardaky üç setiri goşuň; işlediň we adyňyzy ýazyň — netijäni görüň.
+::q Üýtgeýäni BAT-da nädip ulanmaly?
+A) $name
+B) %name% *
+C) {name}
+D) @name
+::c
+@echo off => Buýruk setirlerini gizläň
+echo Tekst => Tekst çap etmek
+pause => Klawiş garaşmak
+cls => Ekrany arassalamak
+rem/:: => Kommentariýa
+set a=5 => Üýtgeýän goýmak
+set /p a=Prompt: => Ulanyjydan baha almak
+set /a a=5+3 => Hasaplamak (8)
+title Bolum => Penjiräniň ady
+color 0a => Tekst reňki (0 = gara fon, a = ýaşyl)
+::x
+@echo off
+setlocal
+set name=Student
+echo Hello %name%
+mkdir C:\Lessons\Day1
+echo Created on %date% at %time% > C:\Lessons\Day1\note.txt
+pause
+endlocal
+::w BAT skript näme üçin şowsuz bolýar?
+"Ýaramaz" görnüşler: (1) faýl "skript.bat.txt" bolup ýazdyryldy — hakyky .bat däl; (2) ýol nädogry (C:\Lessons ýok, ýazyp görmeň — diňe saýlan ýerde); (3) boşlukly ýol dırnaklarsyz: move "C:\My Files\a.txt" "D:\My Files"; (4) ulanyjy adynda ýa-da täriminde äýdym ýok; (5) "Run as administrator" gerek (C:\Program Files-a ýazmak). GOWUMLY synag: her buýrugy aýratyn CMD-de synanyşyň, soňra goşuň.
+::w Buýruk näme üçin tükeniksiz aýlanýar?
+{{goto}} setiri bellige (:belligin_ady) gaýdyp bärýär we şert ýok — aýlaw hemişe dowam edýär. Çözgüt: (1) aýlawa san goýuň (set /a i+=1 we if %i% gec 10 goto end); (2) şertli goto: if not exist "flag.txt" goto loop; (3) Ctrl+C bilen hemmesini ýapyp bilersiňiz. Bellik: goto güýçli, ýöne "spaghetti" edip bilýär — if/else bilen çynlakaý.
+::w nul we >nul näme?
+>nul — "çykyşy hiç ýere iber": echo off >nul — ekranda "off" görünmez; del file.txt >nul — "Deleted..." habary ýok. 2>nul — ýalňyş habarlaryny gizleýär. "nul" — Windows-da "hiç zat" ýaly.
+::x
+@echo off
+setlocal enabledelayedexpansion
+set /p name=Adynyz:
+set /a age=0
+echo !name! sen !age! yashda
+endlocal
+
+(Not: enabledelayedexpansion icinde !name! ulanylyar — aylanada %name% tazeden okalma yaly.)
+::w echo we set /p bir setirde?
+set /p name=Adynyz: — goýberýär ulanyjy ýazýar we Enter basýar. echo Adyňyz: we set /p name= bir setirde ýazyp bolýar (Goşmaça: set /p "name=Adyňyz: " — dırnak içinde doly).
+
+@@Ösen BAT we awtomatlaşdyryş||Karar berýän, gaýtalaýan, ätiýaçlaýan we hasabat ýazýan skriptler ýazyň; Scheduler bilen awtomat görnüşde işlediň.
+::t if, goto we şertler: karar berýän skript
+{{if}} — şert dogry bolsa (ýa-da ýalňyş bolsa else bilen) buýruk işleýär. Şert görnüşleri: (1) if exist file.txt — faýl/papka barlygy; (2) if "%a%"=="5" — deňeşdirme (iki tarap hem dırnakda!); (3) if %errorlevel%==0 — öňki buýrugyň şowsuzlygy; (4) if /i — harplaryň uly-kiçiliginden garaşsyz. {{goto}} — :belliga (setir iki nokat bilen başlaýar) geçýär. Iň gowumly karar gurluşy: if exist "C:\Data" (echo bar) else (echo ýok we mkdir). ELSE bir setirde goýulýan bolsa ýalaňaç goýulýar. ERRORLEVEL: öňki programma gutarylanda "şowsuzlyk koduny" gaýtaryar (0 = şowsuz); skriptiňizde if %errorlevel% neq 0 goto error gaty peýdaly.
+::p Amaly: if exist we errorlevel
+1. if exist C:\Windows (echo Ulgam papkasy bar) else (echo Tapylmady) — CMD-de synanyşyň.
+2. net user student1 >nul 2>nul we if %errorlevel%==0 (echo Hasap bar) else (echo Hasap ýok).
+3. BAT-da: faýl bar bolsa göçür, ýok bolsa "Faýl ýok" we goto end.
+::q if exist näme barlaýar?
+A) Internet barlygy
+B) Faýl ýa-da papka barlygy *
+C) Parol dogrulygy
+D) CPU temperatura
+::t Arassalamak we ätiýaçlamak: del, xcopy, robocopy  # ÜNS: /MIR niýetlenen ýerde çeşmede ýok faýllary pozýar!
+{{del}} — faýllary pozýar: del %temp%\*.tmp (wagtlaýynlar), del /q (soraman), del /s (alt papkalardan hem). SERESAP: del C:\Data\*.* köp zat iberýär — ilki "echo" bilen gözegçilikli görmek (mysal: dir %temp%\*.tmp). {{xcopy}} — papkany göçürmek: /E — ýalaňaç subpapka, /I — golgundaky, /Y — soraman, /D — tarihden täze bolanlar. {{robocopy}} — has güýçli: robocopy "C:\Data" "D:\Backup" /MIR (mirror — ähli zat, pozulanlary hem) ýa-da /E /COPYALL /LOG:backup.log. HOWPSUZLYK: ätiýaç bilen asyl nusga bir diskiň ýekezesinde bolmaly däl; synagdan ilki birnäçe faýl bilen synaň.
+::p Amaly: Kiçi ätiýaç skripti
+1. Test papka: mkdir C:\TestData we içine 3 faýl dörediň.
+2. xcopy C:\TestData D:\BackupTest /E /I /Y — barlaň.
+3. del /q C:\TestData\*.txt we dir bilen barlaň.
+4. Sazlaň: robocopy C:\TestData D:\BackupTest /MIR — netijäni okaň (göçürülen/pozulan).
+::q xcopy näme üçin ulanylýar?
+A) Proses duruzmak
+B) Papkalary göçürmek (ätiýaç) *
+C) IP üýtgetmek
+D) Ulanyjy döretmek
+::x
+@echo off
+setlocal
+set SRC=C:\Data
+set DST=D:\Backup
+
+if not exist "%SRC%" (echo %SRC% tapylmady! & goto end)
+if not exist "%DST%" mkdir "%DST%"
+
+robocopy "%SRC%" "%DST%" /MIR /LOG:D:\backup_log.txt /NFL /NDL
+if %errorlevel% geq 8 (echo GYRTYYS: robocopy 8+ ýalňyş) else (echo OK)
+
+del /q %temp%\*.tmp 2>nul
+
+systeminfo > D:\report.txt
+ipconfig /all >> D:\report.txt
+echo %date% %time% >> D:\report.txt
+
+:end
+pause
+::c
+if exist file => Faýl bardygyny synag etmek
+if /i "%a%"=="Y" => Harplara garaşsyz deňeşdirme
+if %errorlevel%==0 => Öňki buýruk şowsuz bolsa
+goto end => :end belligine barmak
+> => Çykyşy faýla ýazmak (çalyşmak)
+>> => Çykyşy faýla goşmak
+& => Bir setirdäki birnäçe buýruk (a & b)
+&& => Ilki şowsuz bolsa ikinjisi (a && b)
+|| => Ilki şowsuz bolmasa ikinjisi (a || b)
+::w Awtomatlaşdyryş näme üçin bozulýar (ýaragsyz)?
+Ýol üýtgedi: C:\Data-dan D:\Data bolup; disk ýok (D:); skript başga ýerde işleýär (cd gerek); ulanyjy adynda äýdym ýok; ýa-da antiwirus skripti "şübheli" hasaplap saklaýar. GOWUMLY synag: log ýazdyryň (echo %date% %time% >> log.txt), her ädimden soň barlag setirleri goşuň (xcopy netijesini barlaň: if errorlevel...). Test frazasy: "skript işleýär, ýöne näme gije-gündizi bilmeýär" — bu log tapawudy.
+::w Rugsatlar BAT-a näme üçin täsir edýär?
+Skript "sizin kimdigňizi" öwürýär: siz Standard bolsaňyz, skript hem Standard hukugy bilen işleýär — C:\Program Files-a ýazyp bilmeýär, ulgam proseslerini duruzup bilmeýär. Çözgütler: (1) skripti "Run as administrator" bilen işlediň; (2) Task Scheduler-de "Run with highest privileges" sazlaň (aşakda); (3) sazlanylýan ýeri "C:\Users\%username%" gibi ulanyjy ýazylýan ýere gurnaň.
+::w Skripti awtomat görnüşde işledip bolarmy?
+Hawa — {{Task Scheduler}} (taskschd.msc): Create Basic Task → her gün/sözleşik → "Start a program" → bat faýlyňyzy saýlaň. GOWUMLY sazlama: "Run whether user is logged on or not" we "Run with highest privileges" — soň skript garaşsyz işleýär. Barlamak: Last Run Result 0x0 = şowsuz. Myýaser: şu gün heň ýagny sazlama — "cleanup.bat" gije 23:00-da işleýär.
+::x
+Scheduler-e CMD-den gözlemek:
+schtasks /create /tn "DailyBackup" /tr "C:\scripts\backup.bat" /sc daily /st 23:00
+schtasks /run /tn "DailyBackup"
+schtasks /query /tn "DailyBackup" /v /fo list
+schtasks /delete /tn "DailyBackup" /f
+::w if %errorlevel% vs if errorlevel?
+Köne usul: if errorlevel 1 (1 ýa-da ýokary); täze: if %errorlevel%==1 (diňe 1). NETIJE: ikisini hem bilip alyň — käbir skriptlerde %errorlevel% boş bolsa errorlevel görnüşi has ygtybarly.
+@@Wirus logikasy we forensika||Malware-iň nähili hereket edýändigini düşünıň — tapmak we arassalamak üçin; diňe zyýansyz synag faýllary bilen, goşmaça USB-de mäşgullanyň.
+::t autorun.inf: "disk salnanda programma başlat" taryhy
+{{autorun.inf}} — diskiň kökündäki tekst faýly: içinde [autorun] we open=virus.exe ýaly setirler. 2000-2009 arasynda: USB salnanda Windows şol buýrugy awtomatiki işledipdir — wiruslar şundan peýdalandy: "faýl gözlegine" däl, "içki diski aç" diýip ýalňyş azly köp adam işledi. Şu ýerde: Microsoft 2009 (Windows 7) "AutoRun/AutoPlay" ulgamyny öýtgetdi: USB enjamlarynda autorun-iň open= buýrugy diňe "Install or run program" penjiresi bilen (ýöne gaty goraýyşly), köne "ýatda galyňça" ýaly däl. Autorun.inf häzirki USB-lerde ýalňyş agzybirlik hökmünde galýar — ýöne ýokaýar: ol "ýalňyş" gaýdýan ýeri gös-göni görkezýär. Başga: autorun.inf-ň özü işleýän däl — "ýol görkezýän" faýl; hakyky wirus "open=…" setirinde görkezilýän faýl.
+::p Amaly: autorun.inf-iň gurluşyny okaň
+1. Tekst faýl dörediň: [autorun] we open=notepad.exe ýazyň, autorun.inf diýip ýazdyryň.
+2. Faýly USB flaşkaňyza göçüriň (eýeçilik haýsy?)
+3. Flaşkaňyzy gaýtadan goýuň — Windows näme edýär? (Penjire: "Install or run program" ýa-da "Open folder to view files"?)
+4. Gyzyl hat: hakyky kompýuterlerde "open=virus.exe" görseňiz — flaşka "ýokaýan" bolmagy mümkin.
+::q autorun.inf näme edýärdi?
+A) Faýl göçürýärdi
+B) Disk salnanda programma başladýardy *
+C) Parol üýtgedýärdi
+D) Ekran reňkini üýtgedýärdi
+::t Gizlin wiruslar: "papka gysgaýadyň" hiýlesi
+Ýygy USB ýokaýyş mehanizmi: wirus (a) hakyky papkalaryň H we S atributlaryny goýýar (göz öňünden gizleýär), (b) şol atlarda .lnk (gysgaýadyň) faýllary döredýär: "Meniň Foto'larym.lnk". Ulanyjy "Papkam ýitdi!" diýip gysgaýadyňy açýar — gysgaýadyň cmd.exe /c virus.exe we explorer.exe "Meniň Foto'larym" bilen işleýär: göz öňinde hakyky papka açylýar, ýöne arkada wirus işledi. Tapmagyň alamaty: papka bellikleri "gysgaýadyň" şekilli, olary saýlanyňyzda "Shortcut" görkezilýär; faýl ululyklary (size) 1-3 KB-ça — hakyky surat däl. Arassalamak tertibi: (1) antivirus bilen doly skan; (2) attrib -h -s -r /s /d F:\*.* bilen hakyky papkalary dikeldin; (3) gysgaýadyň .lnk faýllaryny poz; (4) täzeden skan.
+::p Amaly: Gizlinleri dikelt (synag)
+1. Synag USB-de (ýa-da C:\TestVirus-de) 2 hakyky papka we içinde faýl dörediň.
+2. Hakyky papkalara attrib +h +s goýuň, soň şol atlar bilen gysgaýadyň dörediň (saýlap ulanyň).
+3. attrib -h -s -r /s /d F:\*.* (ýa-da C:\TestVirus\) — hakyky papkalar yzyna gelýärmi?
+4. Gysgaýadyň .lnk faýllaryny pozuň.
+::q USB-de gizlin papkalar ýygy nähili dikeldilýär?
+A) Formatlamak
+B) attrib -h -s -r /s /d *
+C) Internet öçürmek
+D) RAM arassalamak
+::t Startup-daky wirus: "her açylyşda işle"
+Malware-iň erekli: her açylyşda özüni işletmek. Barlamaly ýerler (hemmesi birden): (1) Task Manager → Startup (Startup impact bellikleri: "High" — islendik); (2) shell:startup — başlangyç papka (C:\Users\<Ady>\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup): içindäki her faýl logonda işleýär; (3) Registry Run açarlary: HKCU\Software\Microsoft\Windows\CurrentVersion\Run we HKLM\...Run — her baha bir "programma işle"; (4) Task Scheduler (taskschd.msc): "At log on" trigger bar ýazgylar; (5) Services (services.msc): "Automatic" başlaýan şübheli hyzmatlar. GOWUMLY synag: Autoruns (Sysinternals) — ähli başlangyç ýerleri bir tablisa.
+::p Amaly: Startup ýazgylaryny barlaň
+1. Task Manager → Startup: "Publisher" sütuninde näbelli ýa-da "Microsoft Corporation" däl prosesleri belläň (ýazyň, pozmaň!).
+2. Win+R → shell:startup — içindäki faýllaryň sanawyny ýazyň.
+3. regedit → HKCU\Software\Microsoft\Windows\CurrentVersion\Run: içindäki bahalary okaň.
+4. taskschd.msc: "Task Scheduler Library" — "At log on" ýa-da "On idle" triggerleri bar ýazgylary gözden geçiriň.
+::q Malware näme üçin Startup-a ýazylýar?
+A) Has haýal bolmak üçin
+B) Her açylyşda awtomatiki işlemek üçin *
+C) Faýl göçürmek üçin
+D) IP üýtgetmek üçin
+::t Ýalan prosesler: "hakykat ýaly görünýär"
+Ýygy täjirlik (trick): wirus hakyky ulgam prosesine meňzeş at görkezýär: svch0st.exe (svchost.exe däl — "0" harp), scvhost.exe, iexplore.exe (ýerine dürli), taskmgr.exe. Nädip tapmaly? (1) Task Manager → Details: sag basyň → "Open file location" — hakyky ulgam prosesi C:\Windows\System32-de bolmaly; (2) sag basyň → Properties → Digital Signatures: Microsoft tarapyndan tassyklanmy?; (3) online virus totala "hash" ýükläň (sha256sum); (4) "svchost.exe işleýär, ýöne adynda '0' bar — ýalan". Başga: köp prosesler "user" ýa-da "SYSTEM" hökmünde işleýär — "SYSTEM" prosesini ýok etmek ulgamy ýykylyp biler!
+::p Amaly: Prosesi barlaň
+1. tasklist | findstr /i "svch" — görünen prosesler: adynda "svch0st" ýaly näbelli barmy?
+2. Task Manager → Details: svchost.exe saýlaň → sag basyň → Open file location — ýer: C:\Windows\System32?
+3. Properties → Digital Signatures: Microsoft Windows Publisher görünýärmi?
+4. Siziň öz synag prosesiňiz (Notepad) bilen deňeşdiriň: ýer we Signature tapawudy.
+::q Ulgam prosesi nirede bolmaly?
+A) Desktop
+B) C:\Windows\System32 *
+C) Downloads
+D) Recycle Bin
+::x
+F: diskinde gizlin faýllary dikeltmek:
+attrib -h -s -r /s /d F:\*.*
+
+Startup ýazgylaryny barlamak:
+msconfig (ýöne Windows 10/11-da Task Manager > Startup has gowy)
+shell:startup — başlangyç papkasy
+regedit → HKCU\Software\Microsoft\Windows\CurrentVersion\Run
+
+Sanly gol barlamak:
+sigcheck -s -u C:\Windows\System32\svchost.exe  (Sysinternals bilen)
+::w Wirus näme üçin täzeden başladylandan soň gaýdyp gelýär?
+Diňe prosesi duruzdyňyz — başladyjy galdy: (1) Startup ýazgysy; (2) Task Scheduler tabşyrygy; (3) Registry Run açary; (4) başga proses gözegçilik edýär (ýalan "system" prosesi). Düzeltme tertibi: ilki zapuskçyny aýryň, soň prosesi durzuň, soň faýly pozuň — ters tertipde bolsa ýene gelýär.
+::w USB näme üçin PC-leri ýokaýar?
+Adamlar: (1) gysgaýadyňy (ýalan "papka") açýar; (2) "Oýun.exe" ýaly näbelli .exe işledýär; (3) köne PC-de autorun.inf-ň open= goýberýär. Şeýle hem: "ýyllyk firmware" ýalan wiruslar — "USB giňişletme gurnama" diýip görünýär.
+::w Gizlin faýllar näme üçin "ýitýär" we nähili gaýtarylýar?
+Wirusy aýrypdan soň hem atributlar galyňy — diňe "gizlenýärler". Çözgüt: attrib -h -s -r /s /d; eger faýllar hakykatdan pozulan bolsa: (1) Recycle Bin (dir /a hökman); (2) dikeldiş gurallary (Recuva) — pozulan faýllaryň "ýazgynyň" saklanmagy mümkin; (3) ätiýaç nusgadan dikelt.
+::w "Wirus gyşana" — Windows Defender "Offline scan"?
+Gaty güýçli wirus (rootkit) işleýän ýagdaýda aýyryp bolmaýar: Defender Offline boot bilen skan edýär — wirus işlemeýän ýagdaýda. Settings → Virus & threat protection → Scan options → Windows Defender Offline scan.
+::n HOWPSUZ SYNAG DÜZGÜNI: özüňiz döreden synag faýlyny (text "wirus ýaly") ýa-da prosesi tapyň, durzuň we C:\Quarantine papkasyna geçiriň. SAPAKDA hakyky malware İŞLETMÄŇ — bu gaty örän howpsuzlyk we kanun meseleleri!
+
+@@Jemleýji taslama we synaga taýýarlyk||Hemmesi bilelikde: etmeli ýumuşlar, düşündirmeli "NÄME ÜÇIN" jogaplary we doly synag sanawy.
+::t NÄME ÜÇIN soraga nädip jogap bermeli
+Synagda "Internet näme üçin işleýänok?" diýip soraýar — ýöne "sebäbi DNS nädogry" diýip jogap ýeterlik däl: prosesi görkezmeli. Dört ädimli gurluş: (1) {{Alamaty}} — näme görýärsiňiz (gijikme, ýalňyş habar, ýitik zat); (2) {{Barlag}} — haýsy gural/buýruk bilen (ping, Task Manager, icacls); (3) {{Sebäp}} — näme tapdyňyz (DNS nädogry, RAM 100%); (4) {{Düzetme}} — nähili düzeldip bildik (DNS 8.8.8.8). Mysal (doly): "Internet ýok. Alamaty: sahypa açylmaýar, 'DNS probe' ýalňyşy. Barlag: ping 192.168.1.1 OK, ping 8.8.8.8 OK, nslookup google.com şowsuz. Sebäp: DNS serweri jogap bermeýär. Düzetme: DNS-i 8.8.8.8 etdim, ýerden işleýär." Bu gurluş her "NÄME ÜÇIN" soragda işleýär — adamlaryň "ýoldan geçýär" diýip hasaplanan jogaplaryndan tapawutly.
+::p Amaly: NÄME ÜÇIN gurluşy (üç sorag)
+1. "PC näme üçin haýallaýar?" — 4 ädimli jogap ýazyň (Alamaty: ..., Barlag: Task Manager, Sebäp: Startup-da 15 programma, Düzetme: gerek dälleri Disable etdim).
+2. "Paýlaşylan papka näme üçin açylmaýar?" — 4 ädim (ýol: \\192.168.1.50\Shared; barlag: net use; sebäp: credentials; düzetme: şol PC-da hasap döretdim).
+3. Deňeşdiriň: iň gowunyň "Düzetme" ädiminde göni buýruk ýa-da hereket görkezilýärmi?
+::q NÄME ÜÇIN jogabyň ilkinji ädimi?
+A) Düzetme
+B) Alamaty (näme görýärsiňiz) *
+C) Programma gurnamak
+D) Formatlamak
+::t Synag näme soraýar: doly sanaw
+Synag üç bölümden ybarat, her birinde "et" (praktiki) we "düşündir" (NÄME ÜÇIN) bolar: (1) {{Ulgam}}: ulanyjy döretmek (net user), rugsat bermek (icacls), Task Manager bilen prosesi tapyp duruzmak, "ýalan" prosesi ýer bilen tapmak; (2) {{Tor}}: statik IP sazlamak (ýazgy ýa-da netsh), ping/tracert/naslynyşyk tertibinde ýerine ýetirmek, paýlaşylan papkany Z: bilen birikdirmek (net use), DNS-i üýtgetmek; (3) {{Howpsuzlyk}}: Outbound Rule bilen programma bloklamak, Defender ýagdaýyny/history-ni okaň, Startup ýazgylaryny gözden geçirmek, gizlin papkany attrib bilen dikeldin; (4) {{CMD/BAT}}: gizlin faýl döretmek we dir /a:h bilen tapyň, prosesi tasklist/taskkill bilen duruzuň, ätiýaç skripti (xcopy + del + report ýazmak) ýazyp işlediň. HER BI-RINDE "NÄME ÜÇIN" soragynyň 4 ädimli jogaby bilen gurluşy synagdaky iň ýokary baly berýär.
+::p Amaly: Synag sanawy (çykys çykylyňyz)
+1. net user student1 Exam2026! /add we net localgroup administrators student1 /add — işlediň we barlaň (net user student1).
+2. icacls D:\Exam /grant student1:R — işlediň we ýazmaga synanyşyň (Access Denied bolmaly).
+3. tasklist | findstr notepad we taskkill /im notepad.exe /f.
+4. ipconfig, ping 192.168.1.1, nslookup google.com, net use Z: \\192.168.1.50\Shared.
+5. attrib +h exam.txt we dir /a:h bilen gözleň.
+6. wf.msc-de "Block Notepad Outbound" düzgüni dörediň we Disable/Enable edip synag.
+7. BAT skript: C:\TestData-dan D:\Backup-a xcopy, log ýazyn, .tmp arassala.
+::q Synagda firewall üçin näme gerek bolup biler?
+A) Diňe surat çekmek
+B) Programma üçin blok düzgünini döretmek *
+C) Faýl adyny üýtgetmek
+D) Brauzer taryhy arassalamak
+::c
+net user => Ulanyjylar
+icacls => Rugsatlar
+tasklist / taskkill => Prosesler
+ipconfig / ping / net use => Tor
+attrib / dir /a:h => Gizlin papkalar
+netsh advfirewall => Firewall
+wf.msc => Firewall GUI redaktory
+.bat + xcopy + del => Ätiýaç we arassalamak
+schtasks /create => Skripti scheduler-a goşmak
+::w Internet näme üçin işleýänok? (ýygnak jogap)
+Ýygnak tertip: (1) fiziki: kabel/Wi-Fi icon; (2) IP: ipconfig (APIPA 169.254.x.x bolsa DHCP şowsuz); (3) gateway ping; (4) 8.8.8.8 ping; (5) google.com ping/nslookup; (6) firewall/proksi (netsh winhttp show proxy). Her ädimde ýalňyş bolsa, ýygnak şol ýerde "çykylýar" — indiki ýok.
+::w CPU ulanylyşy näme üçin ýokarlanýar?
+Üç garaşy: (1) ýagşy: programma/şol anda hasaplaýş (render, antivirus) — geçýär; (2) gowy däl: RAM doly, Windows page file bilen disk işleýär; (3) erbet: wirus aýlawda. Tapmagy: Task Manager → CPU sütuni → gowrak gijikdirýäni saýlaň → Details → Open file location → ýer we signature barlaň.
+::w Rugsatlar näme üçin "işlemeýär" (beren ýöne ýaramaz)?
+Ilki Deny düzgüni: icacls ýykylyşynda "(DENY)" göz arkasyny alyň. Soň miras: papkanyň rugsatlary "inherited" bolsa, içindäki faýllar golaýsan. Soň şahsy: siz "student1" rugsat berseňiz, ýöne ulanyjy başga toparda (Deny bar bolsa). "Effective Access" (Explorer → Security → Advanced → Effective Access) bilen hakyky netijäni görüň.
+::w Wirus näme üçin gaýdyp gelýär? (ýygnak jogap)
+Zynjyry: zapuskçy galdy (Startup/Run/Scheduled Task) ýa-da ýokaýan USB goýlan ýaly galyňy. Düzeltme: (1) tap: Autoruns/Startup; (2) aýyr: o ýazgyny poz; (3) skan: Defender Offline (gaty bolsa); (4) öň berk: USB-lary "tassyklanan" gurnalara çäklendir.
+::w Ulgam näme üçin haýallaýar? (ýygnak jogap)
+RAM → Disk → CPU → Startup → Wirus. Task Manager-de "şol bir proses hemişe ýokary" bolsa — gaty gözegçilikde saklaň; "ýükselýän" bolsa — hasaba alyň. Häzirki PC-lerde "doly disk" SSD-de ýok: 10%-dan az bosluk galsa, haýallaýar.
+::x
+Synagdan öňki barlag sanawy (hyzmat):
+[ ] Administrator CMD: net user, icacls, taskkill işleýärmi?
+[ ] Test papkalar: C:\TestData, D:\Backup, C:\Quarantine taýýarmy?
+[ ] Statik IP ýazgysy (ýazgy) taýýarmy?
+[ ] wf.msc açylýarmy?
+[ ] BAT redaktory: Notepad "Save as .bat" gowy işleýärmi?
+[ ] Scheduler: schtasks /create synanyşyk?
+::n Synag gününiň irden: (1) Ähli gurallaryň açylýandygyny barlaň; (2) 5 min özüňizden bir "NÄME ÜÇIN" sorag bilen 4 ädimli jogap takyklaň; (3) Saklanan ätiýaç nusgalaryňyzyň ýerini ýadyňyzdan çykarmaň.
+
+@@San ulgamlary: ikilik, sekizlik, on altylyk||Kompýuteriň "dili" nädip işleýär — san ulgamlaryny öwreniň we aňladýşlarynyça öwüriň.
+::t Onlukdan başga san ulgamlary nähili gerek?
+Adamlar 0-9 harplaryndan ybarat onluk ulgamda sanaýar (10-dan soň täze orun açýarys). Kompýuter bolsa "iň amatly fiziki guramak" — elektrik öçýär (0) ýa-da ýanýar (1): {{ikilik (binary)}} ulgam: diňe 0 we 1. Bir simwol (0 ýa-da 1) — bir {{bit}}; 8 bit = bir {{baýt}} (byte): mysal "A" = 01000001 = 65. Çykyşy: her san ikiň gatdaýlaryna bölünýär: 13 = 1×2³ + 1×2² + 0×2¹ + 1×2⁰ = 1101. Üýtgeşik: onlukdan iň ýaly usul — san 2-e bölüp, galyndylary aşakdan ýokary ýazmak: 13/2=6 (galyndy 1), 6/2=3 (0), 3/2=1 (1), 1/2=0 (1) → 1101. Ikilikden onluga: harplaryň ornuna ikiň gatdaýyny goýup jemi: 1101 = 8+4+0+1 = 13. Näme üçin bu möhüm? RAM, disk, tor — ähli zat baýtlarda ölçenilýär (KB, MB, GB, TB); IP salgylary (192.168.1.25), MAC salgylary, faýl ölçegleri — hemmesiniň aňladyşy şularda duraly.
+::p Amaly: Öwürmek (gollanma bilen)
+1. Onlukdan iklik: 25-i öwüriň (25/2=12 g.1; 12/2=6 g.0; 6/2=3 g.0; 3/2=1 g.1; 1/2=0 g.1 → 11001).
+2. Ikilikden onluga: 10110 = 16+4+2 = 22 diýip barlaň.
+3. Windows Calculatory: View → Programmer — DEC/HEX/BIN düwmelerini ulanyp 255-i HEX-e (FF) we BIN-e (11111111) öwüriň.
+4. ASCII tablisa: "A" = 65, "a" = 97 — sebäbini (baýt çägi 0-255) ýazyň.
+::q Bir baýt näçe bitden ybarat?
+A) 4
+B) 8 *
+C) 16
+D) 32
+::t On altylyk (hexadecimal): iň gowy "gysgaýdyş"
+{{On altylyk}} (hex) — 0-9 + A(10), B(11), C(12), D(13), E(14), F(15). Näme üçin ikilik bilen baglanyşykly? Bir hex simwoly = 4 bit: şonuň üçin uzyn ikilik sanlarynyň gysga we okalyjy ýazylmagy. Mysal: 1111 1111 = FF (255); 1010 1010 = AA. Ýygy ýerleri: (1) RAM salgylary we ýalňyşyn kody "0x0000005C" (Blue Screen of Death); (2) MAC salgy: A4:5E:60:1B:3C:9F — her bölek bir baýt (hex); (3) IP wersiýalary IPv6: fe80::1a2b — içinde hex harplary; (4) reňkler: #FF5733 (HTML-de); (5) fil closurlary. Öwürmek: iklikden hex-e — 4-lükleri bölüň: 1101 0011 → 1101=D, 0011=3 → D3. Hex-den iklik: D3 → 1101 0011. Sebäbi: 16 = 2⁴. Netijä täsir: hasaplaýş kompýuterlerde "hex" bilen işlemek gaty ýygy — şonuň üçin programmist aňlatmasy "görmäge başlaýar".
+::p Amaly: Hex bilen işleň
+1. Calculator → Programmer: DEC 255 → HEX "FF" → BIN "11111111" — üçini hem deňeşdiriň.
+2. Bir reňk alyň (#3FA2C8): üç bölegiň her birini DEC-e öwüriň (3F=63, A2=162, C8=200).
+3. arp -a sanawyndaky MAC salgynyň bir bölegini (mysal "a4-5e-60") iklikde ýazyň: a4 = 1010 0100.
+4. ipconfig /all: "Physical Address" — hex görnüşinde; her biri onluk görnüşinde ýazyp görüň.
+::q On altylyk ulgamy nähili harplary ulanýar?
+A) 0-7
+B) 0-9 we A-F *
+C) 0-9 we A-Z
+D) Diňe A-D
+::t Ikilik bilen hasaplamak: mantyky amallar
+Kompýüter diňe iki duýgy bilen "pikir edýär": 1 (dogry, ýokary) we 0 (ýalňyş, pes). Ýokardaky esasy amallar: {{AND}} (ikisi hem 1 bolsa 1: 1 AND 1 = 1, beýleki ýagdaýynda 0) — "iki galkan gatnaşýar"; {{OR}} (biri 1 bolsa 1) — "ýa-da"; {{NOT}} (tersine öwürýär: 0→1); {{XOR}} (tak ozal 1 bolsa 1: 1 XOR 1 = 0). Näme üçin gerek? (1) tor maskalary: 255.255.255.0 → 11111111... AND bilen tor bölümi tapylýar; (2) kriptografiýa: XOR şifrlemäniň esasy; (3) programmirleşdirişde şertler: if (a && b) → AND. Mysal: 192 AND 255 = 192 (çykyly; 11000000 AND 11111111 = 11000000); tor 192.168.1.0 bolýar. Netije: mantyky amallar — "kompýuteriň diliniň grammatikasy".
+::p Amaly: AND/OR/XOR (Calculator bilen we el bilen)
+1. Calculator → Programmer → Bitwise: 12 AND 10 = ? (1010 AND 1100 = 1000 = 8); 12 OR 10 = ?; 12 XOR 10 = ?.
+2. El bilen: 5 (0101) AND 3 (0011) = 0001 = 1 — barlaň.
+3. IP we maska: 192.168.1.25 AND 255.255.255.0 = 192.168.1.0 (tor bölümi) — nähili AND işleýändigini göz öňünde geçiriň.
+4. ASCII "A" (65) XOR 32 = 97 = "a" — harplaryň uly/kiçi tapawudy 32 bit bilen! (Sebäbini ýazyň.)
+::q 1100 AND 1010 netijesi näme?
+A) 1110
+B) 1000 *
+C) 0000
+D) 0110
+::c
+DEC => Onluk (adaty sanaýyş)
+BIN => Ikilik (0/1) — kompýuteriň dili
+HEX => On altylyk (0-9, A-F) — iň gowy ýazgy
+OCT => Sekizlik (0-7) — köne Unix ulgamy
+bit => Iň kiçi baha (0 ýa-da 1)
+byte => 8 bit; baýt: KB=1024, MB=1024 KB...
+0x => "Bu san hex" diýen bellik (mysal: 0xFF)
+::w 1000 GB = 1 TB (GB) — ýöne nähili 1024?
+Sanlaryň gatdaýlary: 1 KB = 1024 baýt (2¹⁰), 1 MB = 1024 KB (2²⁰), 1 GB = 1024 MB (2³⁰), 1 TB = 1024 GB (2⁴⁰). Sebäbi: kompýuter ikilikde işleýär — 1024 = 2¹⁰ "eň amatly" san (10 bit hemmisi 1). Diş hekimligi: sazlama köpleri 1000 ulanyp ýaňlyşyk edip biler (şonuň üçin "500 GB" diýen disk 465 GB görýär).
+::w IP 192.168.1.25 — "bu ýerli tor nähili bilýär"?
+Nädogry IP (172.16-31.x.x, 192.168.x.x, 10.x.x.x) — olar "private" diapazonda: internete gatnany ýok, diňe ýerli torda işleýär. Router NAT bilen ony "bir jemgyýetçilik" IP-a öwürýär. Subnet maska: 255.255.255.0 = 11111111.11111111.11111111.00000000 — soňky 8 bit enjam bölümi (256 enjam); 255.255.0.0 bolsa 65536 enjam.
+::w "0xC0000005" ýalňyş kody näme?
+Hex görnüşinde: 0xC0000005 = STATUS_ACCESS_VIOLATION — programma özüne garamadyk ýada ýazyp synanyşdy (RAM-yň goraýlan ýeri). Programmistler "access violation" diýýärler — sebäbi hex-den onluga öwürseňiz, Windows gatnashyk gysga ýazgy. Netije: hex bilen okap bilseňiz, ýalňyşlaryň "dili" açylýar.
+::x
+Tebigy öwürmek (CMD-de):
+set /a a=255
+set /a b=%a% & rem 255
+powershell -c "[Convert]::ToString(255,2)"   # 11111111
+powershell -c "[Convert]::ToString(255,16)"   # ff
+
+Bitwise (el hasaplamak):
+  192 = 11000000
+  240 = 11110000
+AND 192 = 11000000 (tor: ilk 4 bit hemişe 1)
+::n Bellik: signed vs unsigned byte: 0-255 (unsigned) ýa-da -128..127 (signed — birinji bit "salgy" hökmünde). Programmirleşdirişde bu tapawut ýygy ýalňyş döredýär.
+
+@@Algoritmler we programmirleşdiriş logikasy||Algoritm näme, nähili düzümeli we nähili "pikirlenmeli" — programmirleşdirişden öňki esasy pikirleniş usuly.
+::t Algoritm näme: tapawutly gözbaşdan düşündiriş
+{{Algoritm}} — belläýin bir meseläni çözmek üçin ädimleriň ýygyndysy (resminama): girdisini alyp, netijäni öndürýär. Dört häsiýeti bar: {{ýönekeýlik}} (ýalaňaç ädimler), {{anyklık}} (her ädimiň manysy bir), {{ýekelik}} (ýylda bir gutarmaly — tükeniksiz däl), {{umumylyk}} (şol meseläniň ähli görnüşlerine işleýär). Mysal gündelik: "Çaý taýýarlamak" algoritmi: 1) suwy gyzdyr, 2) çaýy goý, 3) 5 min garaş, 4) süz. Her bir ädim "maşyna ýa-da adama görkezilýär" däl-de, "ýerine ýetirilýär". Programmirleşdirişde algoritmler gurluş boýunça: {{yzygiderli}} (step-by-step: A, B, C), {{şertli}} (if: açyk bolsa ýak, ýapyk bolsa ýakma), {{aýlawly}} (loop: her gezek synag, tapýança gaýtala). Näme üçin öwrenmeli? Programmirleşdiriş dili (Python, C++) diňe "söz" — algoritm pikirleniş usuly. Ýalňyşlyk: dil öwrenip algoritm öwrenmeýän programma "goşa ýazyp, gaty haýallaýar".
+::p Amaly: Algoritm ýazyň (ýalaňaç dilde)
+1. Mesela: "Iň uly sany tapyň" — üç san üçin ädimleri ýazyň: ilki birsini "iň uly" diýip belle, soň galanlaryny deňeşdir, uly bolsa çalşyr.
+2. "Haýsy sandan başga sanlar" — hasaba alnylan sanlaryň jemi we ortasy: ädimleri ýazyň (jemi=0, her birini goş, soň bölmek).
+3. Flowchart gurluşy: [Başla] → [Giriş: a, b] → [a > b?] — Ýok/Hawa ýollary → [Çykyş] — kagyzda çyzyp görüň.
+::q Algoritmiň tükeniksiz bolmagy näme?
+A) Her gezek has gowy netije
+B) Tüýs ýylda gutarmazlyk (ýalňyş algoritm) *
+C) Has köp girdi kabul edýär
+D) Has tiz işleýär
+::t Programmirleşdiriş gurluşlary: saýlaw we gaýtalaň
+Esasy üç gurluş (her dildäniň): (1) {{yzygiderli}}: setirleriň ýokardan aşak ýerine ýetirilmegi; (2) {{şert}}: if / else if / else: şert dogry bolsa bir blok, ýalňyş bolsa başga blok; (3) {{aýlaw}}: for (belläýin sany gaýtala) we while (şert ýetýänçe gaýtala). Aýlawyň içindäki "ýönekeýleýin" (invariant): şertiň ýylda-ýylda ýakynlaşýan bolmagy gerek — ýogsam tükeniksiz. "Break" — aýlawy dowam etmeden ýykmak (tapylan zat); "continue" — indiki gaýtalyga ötmek. Mysal: "1-den 100-e çenli 3-e bölünýänleri tapyň": for i in 1..100: if i % 3 == 0: print(i). Algoritmiň "jaýylyşy" (efficiency): 1000 sanly sanawy tapmak üçin her birini gözden geçirmek O(n) "ýalaňaç", nähili az ädim gerek bolsa şonça gowy. Takyk algoritmler: düýpli gözleg (binary search) sanawy ýarylaýyş bilen gözlýär — O(log n): 1000 san üçin diňe ~10 ädim!
+::p Amaly: Üç gurluşy saýlan mysalda ulanyň
+1. Şert: Input san alyň: a > 0 bolsa "Oň", a < 0 bolsa "Teris", a = 0 bolsa "Nol" — ädimleri ýazyň.
+2. Aýlaw: 1-den 10-a çenli sanyň kwadratlary: 1, 4, 9...100 — ädimleri ýazyň.
+3. Kombinasiýa: "Faktorial 5": hasap: 1×2×3×4×5 = 120 — ädimleri (aýlawly) ýazyň.
+4. Iň gowusy: gaty uly sanlar (1 mln) üçin "gözleg" ädimleriniň sanyny hasaplaň (ýalaňaç gözleg 1 mln ädim; binary ~20 ädim).
+::q "Binary search" (ýarylaýyş gözlegi) esasy usuly näme?
+A) Sanawyň her birini gözden geçirmek
+B) Sanawy ýarylaýyş bilen ýaryp gözlämek *
+C) Sanlaryň iň soňuny almak
+D) Tötänleýin saýlamak
+::t Akylly (smart) algoritmler: näme üçin öwrenmeli
+Belli meseleler üçin klassik algoritmler bar: (1) {{sortlama}} — sanlaryň ýygyndysyny tertiplemek: "bubble sort" (goňşylary deňeşdir, ýerlerini çalşyr — O(n²) ýalaňaç); "quick sort" (ýerekleýji saýlap, ulyra/solra böl — O(n log n) örän tiz); (2) {{gözleg}}: "linear" (her bir) we "binary" (sanaw doly bolmaly); (3) {{rekursiýa}} — funksiýaň özüni çagyryşy: faktorial(n) = n × faktorial(n-1); (4) {{greedy}} (gyzygalymly) we {{dynamic programming}} (has köp çykyly). Bilmedik enjamyň kynçylygy: "traveling salesman" (n şäherden ýola azak gezmek) gaty köp ädim talap edýär — "NP-guyy" meseleler: uly sanlar üçin iň gowy jogapy tapyp bolmaýar. Netije: algoritm saýlaw programmanyň "ýaşaýyş ýylyny" kesgitleýär — ters algoritm hasaba alynan, öýjükli programma hökmünde.
+::p Amaly: Sortlamany göz öňünde geçiriň
+1. 5 sanly kartlaryň sanawyny alyň (ýüzleýşik): bubble sort bilen tertipleäň (deňeşdir-gowşat ädimleriň sanyny hasaba alyň).
+2. 10 sanly sanawda "binary search" bilen 7-ni tapyň: ýaryň (5), 7 > 5 → ýokarky ýary: ýaryň (8), 7 < 8 → aşaky: ýaryň (6), 7 > 6 → tap: netijä 3 ädim (ýalaňaçda 7 ädim).
+3. Rekursiýa: Fibonacci: 1, 1, 2, 3, 5, 8... — indiki san öňki ikisiniň jemi; 10-njy sany tapyň (el bilen).
+::q "Bubble sort" näme esasynda işleýär?
+A) Goňşy sanlary deňeşdirip, ýerlerini çalşyrmak *
+B) Sanlary doly ýarylaýyş bölmek
+C) Iň soňky sany ilki goýmak
+D) Tökünç ýyl bilen garyşdyrmak
+::c
+pseudocode => Yazgy görnüşinde algoritm (dil däl)
+flowchart => Blok-shema (çyzyklar + bloklar)
+if/else => Şertli dolanyşyk
+for/while => Aýlaw (loop)
+O(n), O(log n) => Algoritmiň "ýylda ädim" hasabynyň gysga ýazgy
+recursion => Funksiýanyň özüni çagyryşy
+::w Algoritm näme üçin "tükeniksiz" bolup bilmeýär?
+Tejirlik: her aýlawda "ýagdaý" ýakynlaşmalý — ýogsam "ýönekeýleýin" (invariant) ýitýär. "while true {}" ýa-da şerti hiç ýylda-ýylda ýakynlaşdyrman "goto" eden aýlaw tükeniksiz. Synanyşyk: "i = 10; while i > 0 { print i }" — i azalmazlyk sebäpli hemişe 10. Düzeltme: her aýlawda i = i - 1 goşuň.
+::w "Efficiency" (O(n) we ş.m.) nähili ölçenilýär?
+"Big O" notasiýasy: girdi sanyna (n) görä iň erbet ýagdaýdaky ädim sany: O(1) — hepde bir ädim; O(n) — ýalaňaç; O(n²) — her bir bilen her biri deňeşdir; O(log n) — ýarylaýyş (gaty tiz). 1 mln san üçin: O(n) = 1 mln ädim (sekuntda bir ädim olsa 11 gün!), O(log n) ≈ 20 ädim (köpriksekundy). Netije: nähili ýylyň işlemegi — algoritmiň saýlawyndan.
+::w Gündelik algoritm mysallary?
+Google Maps: grafyň (ýollaryň) üsti bilen iň gysga ýol (Dijkstra algoritmi); Facebook: dostlaryň öňünde gelýänleriň garyndaşlygy (graph traversal); Gmail spam: "naýbaý" (naive Bayes) statistikasy; Sudoku çözen: "backtracking" (ýalňyş bolsa yzyna gaýdýar). Netije: "kompýuter ýalym-juýyn" däl — çyn algoritmler bilen (we maglumat bilen) düýpli netijä eýe bolýar.
+::x
+Pseudocode mysaly (iň uly san):
+EN_ULY = sanaw[0]
+for HER bir s in sanaw:
+    if s > EN_ULY:
+        EN_ULY = s
+print EN_ULY
+
+Binary search (sanaw doly bolmaly):
+LOW=0, HIGH=n-1
+while LOW <= HIGH:
+    MID = (LOW+HIGH)/2
+    if sanaw[MID] == GOL: tap
+    elif sanaw[MID] < GOL: LOW = MID+1
+    else: HIGH = MID-1
+::n Programmirleşdiriş öwrenýän öň "el bilen ädim ýazyp" ädikeýläň: algoritm elde gysgaly, soňra koda geçiň — bu iň esasy tejribe.
+
+@@Python: ilkinji programmiraň||Dünýäde iň ýaýran programmirleşdiriş dili Python bilen tanalyň: üýtgeýänler, şertler, aýlawlar, funksiýalar.
+::t Python näme üçin ilkinji dil hökmünde saýlanylýar
+{{Python}} — ýokary derejeli, ýokary okgunly dil: gysga, adam diline ýakyn; massiw (array) galmazlyk (lista awtomatik), ýylda bölünme däl. Bilmedik enjamyň üçin: (1) web serverleri (Django, Flask); (2) maýlumat tahlili (pandas, numpy); (3) AI/Maşyn öwrenişi (TensorFlow, PyTorch); (4) awtomatlaşdyryş (skriptler, botlar); (5) häzirki kiberhowpsuzlyk gurallaryň köpleri Python-da. Gurnamak: python.org-dan "Add python to PATH" bilen gurnaň; barlamak: CMD-de python --version. "Interpreted" dil: ýazgy setir-setir okalýar (compiler däl-de, .exe öndürmeýär) — şonuň üçin programma ýalaňaç "tekst" görnüşinde gatnamaly. İň ilki programma: print("Salam, Dünýä!") — print funksiýasy ekrana çap edýär. Üýtgeýän goýmak: name = "Aýlar" — goýuň we ulanyň: print("Salam, " + name). Indiki: input() — ulanyjydan baha alýar: her zat tekst (string) hökmünde gelýär — sana öwürmek üçin int(input(...)).
+::p Amaly: Python gurnaň we ilkinji programma ýazyň
+1. python.org → Downloads → "Add Python to PATH" bilen gurnaň; CMD-de python --version bilen barlaň.
+2. Notepad (ýa-da IDLE) açyň: name = input("Adynyz: "); print("Salam,", name); ýazyň, salam.py diýip ýazdyryň.
+3. CMD-de python salam.py bilen işlediň. Netijäni görüň.
+4. IDLE-da interactive (>>> print(2+3)) hem synanyşyň.
+::q Python-da input() näme gaýtardýar?
+A) Hämişe san
+B) Hämişe tekst (string) — öwürmek gerek *
+C) Hämişe dogry/false
+D) Faýl obýektini
+::t Üýtgeýänler, şertler we aýlawlar
+Python-da üç esasy zat bilen meseleleriň 80%-i çözülýär. (1) {{Üýtgeýänler}}: a = 5; b = "tekst"; c = 3.14; sanlar: int, float; tekst: str; dogry/ýalňyş: bool. Bir üýtgeýäniň görnüşini üýtgetmek: int("25"), str(10). (2) {{Şertler}}: if a > 0: print("Oň") elif a < 0: print("Teris") else: print("Nol") — ÝALŇYŞ Ýazgyda: blok içinde "indent" (4 bosluk) şert; "elif" = else if. Deňeşdirme: == (deň), != (däl), >, <, >=, <=; mantyky: and, or, not. (3) {{Aýlawlar}}: for i in range(10): print(i) — 0-dan 9-a; while a > 0: a -= 1 (her gezek a 1 azalýar). Aýlawyň içindäki blok hem indent bilen. Tökgüntek: range(1, 11) — 1-den 10-a; range(0, 20, 2) — ädim 2. break — aýlawy ýykmak; continue — indiki gaýtalyga ötmek. Programma ýazgy görnüşinde: iň gowy seresap — her blokyň bir maksady bolsun, funksiýalary (def) goşuň.
+::p Amaly: Üç gurluşy bilen programma ýazyň
+1. "Täze ýyl hasaplaýjy": year = int(input("Doglan ýylyňyz: ")); age = 2026 - year; print("Ýaşyňyz:", age).
+2. "Sanyň çykyly-terisligi": a = int(input()); if a > 0: ... elif a < 0: ... else: ...
+3. "Gaýtala": for i in range(1, 11): print(i * "*") — ýyldyzyň sany her gezek artýar.
+4. "Toplam": s = 0; for i in range(1, 101): s += i; print(s) — 5050 bolmaly!
+::q Python-da aýlawyň içindäki blok nädip belli edilýär?
+A) { } duýgulary
+B) begin/end sözleri
+C) Indent (4 bosluk) *
+D) goto buýrugy
+::t Funksiýalar we moduller: kod gaýtalaň
+{{Funksiýa}} — belläýin işi ýerine ýetirýän blok: bir gezek ýazyň, islendik ýerde çagyryň. Python-da: def salamla(at): print("Salam,", at) — saýlaw arkaly return bilen baha gaýtaryp bilýär. Mysal: def kwadrat(x): return x * x; soňra print(kwadrat(5)). Näme üçin gerek? (1) gaýtalaň: aýat bir gezek ýazylandan soň 10 gezek çagyryň; (2) sazlamak aňsat: ýalňyş bolsa bir ýerde düzediň; (3) okamak aňsat: "salamla" näme edýändigini bilýärsiňiz. {{Modul}} — taýýar funksiýalaryň faýly: import random — şonda random.randint(1, 10) bilen 1-10 arasy ýönekeý san alýarsyňyz; import math (kök, pi); import os (faýl ulgam); import datetime. Python-iň güýji: 300,000+ modul (PyPI) — import bilen "aňyşsyz güýç".
+::p Amaly: Funksiýa ýazyň we modul ulanyň
+1. def jemi(a, b): return a + b — işledip görüň: print(jemi(3, 4)).
+2. import random; for i in range(5): print(random.randint(1, 100)) — 5 sanly ýönekeý san.
+3. "Täze ýyl hasaplaýjy" funksiýa görnüşinde: def yas(year): return 2026 - year; print(yas(2000)).
+4. import datetime; print(datetime.datetime.now()) — häzirki wagt.
+::q "def" bilen näme döredilýär?
+A) Modul
+B) Funksiýa *
+C) Üýtgeýän
+D) Aýlaw
+::c
+python --version => Gurnan wersiýany barlamak
+python fayl.py => Faýly işlemek
+python => Interactive režim (>>>)
+pip install requests => Modul gurnamak
+id(fayl.py) => IDLE-da faýly açmak
+Ctrl+Z Enter => Interactive-den çyk
+::x
+salam.py:
+name = input("Adynyz: ")
+yil = int(input("Doglan yyl: "))
+yas = 2026 - yil
+print(f"Salam {name}! Siz {yas} yasda.")
+
+jemi.py:
+def jemi(*sanlar):
+    s = 0
+    for s in sanlar: s += s
+    return s
+print(jemi(1,2,3,4,5))  # 15
+
+import random
+print(random.choice(["Berekella!", "Gowy!"])) 
+::w Python "ýalňyş" berýär (IndentationError) — näme üçin?
+Bloklaryň sanyny (if, for, def) indent bilen belli edýär: aşa 4 bosluk aýratynlyk. Ýalňyş indent (3 boşluk bir ýerde, 5 beýleki) — IndentationError. Düzeltme: hemmesini 4 bosluk (ýa-da tab, ýöne biri saýlaň). Köne programmada "goto" ýok: her zat strukturaly.
+::w int(input(...)) näme üçin ýalňyş berýär (ValueError)?
+Ulanyjy "abc" ýa-da "12.5" ýazsa: int("abc") ýalňyş berýär. Goralyş: try: x = int(input()) except ValueError: print("San ýazyň!"). "try/except" — ýalňyşy tutup, programma düşmeginden goranýar.
+::w Python-da list vs tuple vs dict?
+{{List}} [1,2,3] — üýtgedip bolýan; {{tuple}} (1,2,3) — üýtgedip bolmaýan; {{dict}} {"a": 1} — açar-baha gatnaşygy (JSON-a meňzeýär). Saýlaw: köne maglumat üýtgedilýän bolsa list; ebedi maglumat bolsa tuple; açar bilen gözleme bolsa dict.
+::w "Python = AI dili" — dogrumy?
+AI gurallarynyň köpleri Python-da ýazylan: ýöne Python "öz-özünden AI däl" — numpy, pandas, scikit-learn, TensorFlow gibi matematiki moduller. Öň mukaddes matematiki (statistika, aňlatma) öwrenmäge garaşylýar — Python diňe "guramak guraly".
+::n Seresap: her gün 10-15 minut Python: bir funksiýa ýazyp, üç synag bilen barlamak — iki hepdede "programmirleşdiriş pikirini" bilersiňiz.
+
+@@PowerShell esaslary||CMD-iň has güýçli azýa — obýekt bilen işleýän PowerShell: cmdlets, pipeline we skriptleşdirme.
+::t PowerShell näme üçin CMD-den güýçli
+{{PowerShell}} — Windows-da "ýaňy-yly komandalar dili": CMD tekst bilen işleýär (netstat outputy — diňe tekst; siz "synag etmäge" we "gözegçilik etmäge" string garyndyylary), PowerShell bolsa {{.NET obýektleri}} bilen: her buýruk (cmdlet) obýekt döndürýär (sandyk: sanlar, sanlar, faýl obýektleri) — şonuň üçin has takyk we güýçli. Gurluşy: {{cmdlet}} — "Verb-Noun" görnüşi: Get-Process, Stop-Process, Set-Location, Get-ChildItem. Ulanylyş: Get-Process | Where-Object {$_.CPU -gt 100} — "prosesleri al, CPU > 100 olanlary saýla" — bu pipeline obýektleri geçirýär (tekst däl). Sürýänler: (1) güýçli sazlama: $PSVersionTable.PSVersion (5.1 köne, 7 täze); (2) cmdlets has amatly: Get-Help Get-Process -Examples. HOWPSUZLYK: skriptleriň "Execution Policy" gözegçilikde: Get-ExecutionPolicy; sazlamak üçin: Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser (diňe höweslendiriji).
+::p Amaly: PowerShell-i başlatyň we cmdlets synag
+1. Win+X → "Windows PowerShell" (ýa-da "Terminal"); $PSVersionTable.PSVersion ýazyp barlaň.
+2. Get-Process | Select-Object Name, CPU, Id | Sort-Object CPU -Descending | Select-Object -First 5 — iň köp CPU alýan 5 prosesi görüň.
+3. Get-Help Get-Process -Examples — bir cmdlet-iň ulanylyşyny görüň.
+4. Get-Location (ýa-da pwd), Set-Location C:\ (cd ýaly), Get-ChildItem (dir ýaly).
+::q PowerShell cmdletleriň ady nähili görnüşde?
+A) Tekst (dir, copy)
+B) Verb-Noun (Get-Process) *
+C) San (123)
+D) Registry ýoly
+::t Pipeline we obýekt: güýjiň ýaşaýyşy
+PowerShell-iň asyl tapawudy — {{pipeline}}: CMD-de dir | findstr "txt" — tekst setirlerde gözleg; PowerShell-de Get-ChildItem | Where-Object {$_.Extension -eq ".txt"} — faýl obýektleri, has takyk: her obýektiň häsiýetleri (Extension, Length, LastWriteTime) belli. Iň gowy usul: cmdlet → Where (filter) → Sort → Select → Format: Get-Process | Where-Object {$_.CPU -gt 50} | Sort-Object CPU -Descending | Select-Object -First 3 Name, CPU. {} blokdaky $_ — "häzirki obýekt" ($PSItem). Bular: {comparisons}: -eq (deň), -ne (däl), -gt (uly), -lt (kiçi), -like ("*chrome*"). "Foreach-Object": Get-Process | ForEach-Object { Stop-Process -Id $_.Id } — ähli prosesleri duruzýar (SERESAP: diňe sınaýjy!). Formatting: Format-Table (häsiýetler tablisa), Out-File (faýla), Export-Csv (Excel üçin CSV). Netije: bir setirde "top-5 CPU proseslerini CSV goýber" — PowerShell 10 sekundy; CMD-de ýüzlerçe setir.
+::p Amaly: Pipeline bilen ýerine ýetiriň
+1. Get-Process | Where-Object {$_.ProcessName -like "*chrome*"} | Measure-Object — Chrome prosesleriň sanyny tapyň.
+2. Get-ChildItem C:\Windows -Recurse -Filter *.log -ErrorAction SilentlyContinue | Sort-Object Length -Descending | Select-Object -First 5 Name, Length — iň uly 5 log faýly.
+3. Get-ChildItem | Where-Object {$_.LastWriteTime -gt (Get-Date).AddDays(-7)} | Select-Object Name, LastWriteTime — soňky 7 günde üýtgedilen faýllar.
+4. Get-Process | Sort-Object CPU -Descending | Select-Object -First 5 Name, CPU | Out-File D:\top.txt.
+::q PowerShell-de $_ (dollar sign underscore) näme?
+A) Şahsy parolyňyz
+B) Häzirki pipeline obýekti *
+C) Ilkiňji buýruk
+D) Boş üýtgeýän
+::t Skriptler we howpsuzlyk: .ps1 faýly
+{{PowerShell skripti}} — .ps1 giňeltmeli tekst faýly (BAT ýaly, ýöne has güýçli). Işletmek: sag basyň → "Run with PowerShell" ýa-da powershell -File skript.ps1. HOWPSUZLYK (jümmüjek): Execution Policy — "Restricted" (hemmesi bloklanýar), "RemoteSigned" (internetden gelenler goralan), "Bypass" (hemmesi işleýär — SYNAG üçin). Sazlamak: Get-ExecutionPolicy; Set-ExecutionPolicy RemoteSigned -Scope CurrentUser. Skript içinde: $ErrorActionPreference = "Stop" (ýalňyşda dur); try { ... } catch { Write-Host "Ýalňyş: $_" } (ýalňyşy tutup gös-göni). GOWUMLY tejribe: skripti -WhatIf bilen synaň: Remove-Item C:\Test\* -WhatIf — "näme ederdi" görüň, ýalaňaç göz öňünde galmaz. Netije: PowerShell "Ady şeýle, güýji şonça": bir öýde ulanyjy dolandyrmagyndan, firewall sazlamagyna we bulut gulluklaryna (Azure, Office 365) çenli.
+::p Amaly: .ps1 skript ýazyň we işlediň
+1. Notepad: $name = Read-Host "Adynyz"; Write-Host "Salam, $name!" ýazyň, salam.ps1 diýip ýazdyryň.
+2. Get-ExecutionPolicy — näme görkezilýär? (Restricted bolsa, içindäki "saýlawyňyza seredýän" ýalňyş gelýär).
+3. Set-ExecutionPolicy RemoteSigned -Scope CurrentUser bilen sazlaň (ýa-da synag üçin: powershell -ExecutionPolicy Bypass -File salam.ps1).
+4. Işlediň we netijäni görüň.
+::q "Set-ExecutionPolicy RemoteSigned" näme üçin?
+A) Internet tizligini ölçemek
+B) Skriptleriň işleýşini gözegçilikde saklamak *
+C) Faýllary gizlemek
+D) RAM azaltmak
+::c
+Get-Help cmdlet -Examples => Cmdlet-iň gollanmasy
+Get-Command -Noun Process => "Process" bilen başlanan ähli cmdletler
+Get-Alias => CMD buýruklarynyň meňzilleri (dir → Get-ChildItem)
+Get-Process / Stop-Process => Prosesleri gör/duruz
+Get-Service / Set-Service => Hyzmatlary gör/düz
+Get-ChildItem / Set-Location => dir / cd meňzili
+Get-Member => Obýektiň häsiýetleri we usullary
+::x
+Top-5 CPU proseslerini CSV-a:
+Get-Process | Sort-Object CPU -Descending | Select-Object -First 5 Name, CPU, Id | Export-Csv -Path D:\top.csv -NoTypeInformation
+
+25%-dan köp RAM alyan prosesleri:
+Get-Process | Where-Object { $_.WorkingSet -gt 1GB } | Sort-Object WorkingSet -Descending | Select-Object Name, @{n='RAM(GB)';e={[math]::Round($_.WorkingSet/1GB,2)}}
+
+Skript başa (HOWPSUZ):
+Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
+$ErrorActionPreference = "Stop"
+::w PowerShell "ýalňyş" berýär: "running scripts is disabled"?
+Execution Policy: administrator sazlamagy bilen skriptler bloklanýar. Çözgütler: (1) sazlama üýtgetmek (yokardaky); (2) bir gezeklik: powershell -ExecutionPolicy Bypass -File fayl.ps1; (3) skriptiň başyna "Unblock-File" garmak (internetden gelen bolsa). Netije: bu goraýjy galkan — öçürmek däl-de, "RemoteSigned" gowy sandaýyn.
+::w CMD buýrugy PowerShell-de işlemeýärmi?
+Köne buýruklar (dir, cd, ipconfig, ping) işleýär — "alias" görnüşinde (dir → Get-ChildItem). Ýöne aýratynlyklar tapawutly: dir /a gatyky däl-de: Get-ChildItem -Force (gizlinleri görkezýär). CMD skriptleri (.bat) PowerShell-de däl-de, cmd.exe bilen işleýär: cmd /c skript.bat.
+::w "Where-Object" güýjü: sany sanlar bilen
+$_ -gt 100: "häzirki obýektiň belli häsiýeti 100-den uly": Get-Process CPU 100-den uly prosesleri. Combine: Where-Object { $_.CPU -gt 50 -and $_.ProcessName -notlike "*system*" } — we ş.m.
+::w PowerShell 5.1 vs 7 (pwsh)?
+5.1 — Windows-da gurlan (powershell.exe); 7 — täze, çykyly platforma (pwsh.exe), has tiz, has köp häsiýet. Synag: $PSVersionTable.PSVersion — "7.x" bolsa pwsh, "5.1" bolsa Windows PowerShell. Täze moduller (Az, Microsoft.Graph) 7 talap edýär.
+::n Bellik: Get-Help Get-Command -Online — her cmdlet-iň resminamasy. "PowerShell-i öwrenmek = 'Get-Verb' bilen başlamak: Get-Verb (approved verbs sanawy).
+::x
+Try/Catch guraly:
+try {
+    Get-Content C:\olmayan.txt -ErrorAction Stop
+} catch {
+    Write-Host "Ýalňyş: $($_.Exception.Message)"
+}
+
+-BWhatIf (sorag: "näme ederdi"):
+Remove-Item C:\Test\* -WhatIf
+::w "Get-Member" näme üçin gerek?
+Obýektiň "nämeleri bardygy": Get-Process | Get-Member — häsiýetler (Name, CPU, Id...) we usullar (Kill(), StartTime()). Programmirleşdiriş dilden sora: intellisense-den; konsoleden sora: Get-Member.
+
+@@Windows hyzmatlary we Meýilnamaçy||Windows-un "aňyşsyz güýji": hyzmatlar (services) we Task Scheduler — iň berk awtomatlaşdyryş gurallary.
+::t Hyzmatlar (Services): Windows-iň yzky gulluklary
+{{Hyzmat}} (service) — aýratyn sessiýada, ulanyjy girmän işleýän programma: antivirus arkasy, Windows täzelemeleri, tor hyzmatlary, print spooler. Gurluşy: her hyzmatyň ady, başlangyç görnüşi (Startup type): {{Automatic}} (boot bilen işleýär), {{Automatic (Delayed Start)}} (bootdan soň biraz garaşyp — tizlige peýda), {{Manual}} (soraganda ýa-da beýleki hyzmat üçin işleýär), {{Disabled}} (hemmesinden öçürilen). Açmak üçin: services.msc (GUI) ýa-da Get-Service / Set-Service (PowerShell) ýa-da sc (CMD). Status: Running / Stopped / Paused. SEBÄBI näme üçin gerek: (1) ulanyjy girmän server işleýär (ýazgy gowy); (2) bir gaty CPU/RAM işleýär; (3) malware-da "köne" görnüş (srvhost ýaly). SERESAP: Microsoft hyzmatlarynyň ýygyşydygynyň bilmän öçürmäň — ulgam işlemezligi mümkin. Barlamak üçin: Properties → Dependencies (baglylyklar).
+::p Amaly: Hyzmatlary görüň we başlangyç görnüşini üýtgediň
+1. services.msc açyň: "Startup type" sütunini görüň; "Windows Update" hyzmatynyň doly adyny we halyny görüň.
+2. Get-Service | Sort-Object Status, Name | Format-Table -AutoSize — PowerShell-de sanaw.
+3. Bir hyzmatyň Properties → Dependencies serediň: "Spooler" (print) nämä bagly? (RPC).
+4. Spooleri Stop/Start ediň we netijäni barlaň (print işleýär-ýok?).
+::q "Automatic (Delayed Start)" başlangyç görnüşiniň peýdasy näme?
+A) Hyzmaty hemişe öçürýär
+B) Bootdan soň işleýär — bootyň tizligine peýda *
+C) Ulanyjyny garaşýar
+D) Faýllary gizleýär
+::t Meýilnamaçy (Task Scheduler): wagt we wakalar boýunça iş
+{{Task Scheduler}} (taskschd.msc) — "belläýin wagtda ýa-da wakada programma işle" usuly: üç esasy bölek: {{Trigger}} (haçan: her gün 23:00, her logonda, waka: howpsuzlyk günligi ibereninde), {{Action}} (näme: programma, PowerShell skripti, habar), {{Conditions}} (ýokary şert: diňe AC güýjüde, diňe boş wagtda). GOWUMLY sazlama: "Run whether user is logged on or not" — ulanyjy girmän hem işleýär (serwer üçin); "Run with highest privileges" — administrator hukugy; "Hidden" — gizlin (ulanyjy görmesin). Ýygy örnekler: (1) backup gije 23:00; (2) disk arassalamak her şenbe; (3) wirusyň "gergaýy" (persistence): Task Scheduler-da "At startup" trigger! Şonuň üçin Task Scheduler-iň Task Scheduler Library-i her howpsuzlyk barlagynda gözden geçirilmeli. Synag: bir ýumşak "message box" her logonda — "Show Message" action bilen.
+::p Amaly: Task Scheduler bilen işleýň
+1. taskschd.msc açyň → Create Basic Task: ady "MyBackup", trigger "Daily", time 23:00, action "Start a program": C:\scripts\backup.bat.
+2. Task Library-de şol tabşyrygy tapyp, "Run" bilen şeýle hem işlediň — hemen işleýärmi?
+3. Properties → Conditions: "Start the task only if the computer is on AC power" bellikini saýlaň we gerek däl bolsa aýryň.
+4. CMD-den: schtasks /create /tn "Test" /tr "notepad.exe" /sc onlogon we schtasks /query /tn "Test" /v /fo list — netijäni görüň. Soň /delete bilen aýyryň.
+::q Task Scheduler-iň esasy üç bölegi nähili?
+A) CPU, RAM, Disk
+B) Trigger, Action, Conditions *
+C) User, Group, Permission
+D) Firewall, Defender, Antivirus
+::c
+services.msc => Hyzmatlar redaktory (GUI)
+sc query spooler => CMD-de hyzmat ýagdaýyny sormak
+sc config spooler start= disabled => Başlangyjy "Disabled" etmek
+Get-Service / Stop-Service => PowerShell-de gör/duruz
+taskschd.msc => Meýilnamaçy redaktory
+schtasks /query /fo list => Ähli tabşyryklary sanamak
+::x
+PowerShell bilen hyzmaty gözegçilikde saklamak:
+Set-Service -Name "Spooler" -StartupType Disabled   # print ýok
+Get-Service | Where-Object {$_.Status -eq "Running" -and $_.StartType -eq "Manual"}
+Restart-Service -Name "Spooler"
+
+Scheduler-a gaty howpsuz tabşyryk:
+powershell -WindowStyle Hidden -ExecutionPolicy Bypass -File C:\scripts\backup.ps1
+("Hidden" ulanyjy görmez; ýöne howpsuzlyk seredýän-de)
+::w Hyzmat näme üçin "Stopping" ýagdaýynda galýar?
+Hyzzaşly duruzma: hyzmat doly öçmedik (öňünden käne işi galmaly); ýa-da bagly proses garyşýar; ýa-da hyzmat "crash" bolup başlanyp ýene gelýär. Çözgüt: sc queryex <ad> bilen PID-i alyp, taskkill /pid <PID> /f; ýa-da Restart-Service. Netije: "häzir galmazlyk" üçin kill ýeterlik däl — nedenýän sebäp: "recovery options" (Services → Recovery): "Restart the service" sazlanan bolsa, hyzmat ýalňyş bolsa öz-özünden başlaýar.
+::w Task Scheduler tabşyrygy näme üçin işlemeýär?
+Ýygy sebäpler: (1) "Run whether user is logged on or not" sazlanmadyk we ulanyjy girmadyk; (2) ýol nädogry (skript tapylmady); (3) Execution Policy PowerShell skriptini bloklaýar; (4) Condition: "diňe AC güýjde" we batareýa; (5) Trigger wagty geçen we "run as soon as possible" goýulmadyk. Barlag: Task Scheduler → Task → Last Run Result 0x0 (şowsuz), 0x1 (ýalňyş), 0x41301 (häzir işleýär).
+::w Wirus Task Scheduler-dan nähili peýdalanyp bilýär?
+"At startup" ýa-da "At log on" triggerli tasklar — her açylyşda wirusyň faýly işleýär. Howpsuzlyk barlagy: Task Scheduler Library-i gözden geçiriň (ýa-da Autoruns): "Action" setirinde näbelli .exe, PowerShell -enc (şifrleýen kod) görseňiz — ýokary şübhe. Gyzyl hat: "schtasks /create /tn WindowsUpdate /tr C:\Users\...\svch0st.exe /sc onlogon" — hakyky Windows Update şonuňlaýyn däl.
+::w "Delayed Start" näme üçin aýratyn?
+Belli hyzmatlaryň (Windows Update, FontCache) açylyşda hemmesi bir wagtyň özünde işlese, disk 100% we PC "tortuým" bolýar; "Delayed" olary 1-2 min gijikdirýär — ulanyjy garyşmaýar. Serverlarda: hyzmatyň baglylyklaryny "Slow mode" etmek üçin hem ulanylýar.
+::n Hyzzaşlyk: "Automatic" başlangyç 10-15 hyzmat yeterlik gaty; "Manual" sazlananlar köplenç "on-demand" gatnamaly. Her "Optimizator" guraly hyzmatlary öçürseňiz "tizleşýär" diýýär — ýöne käbirleri Windows-a zerur (Audio, RPC, Defender). Mesgul bolmaň — gözlemek üçin: "Black Viper's service guide" (resminamaly).
+::x
+Tabşyrygyň wakasy boýunça işlemegi:
+<QueryList>... (Event subscription) — ýöne GUI-da: New Trigger → On an event → Log: Security, Event ID: 4625 (şowsuz login) → PowerShell skripti işler.
+::w "schtasks /run" bilen "schtasks /query" tapawudy?
+/run — tabşyrygy hemen işleýär (test üçin); /query — ýagdaýyny görkezýär (Next Run Time, Last Run Result, Status). /change — özüni täzelemek (mysal: /tr "ýaça_bat").
+
+@@Maglumat ätiýaçlamak we dikeldirmek||Ýitirmegiň öňüni almak: backup gurluşlary, dikeldiş usullary we Windows-yň öz gurallary.
+::t Näme üçin backup alnok ýaly däl we 3-2-1 düzgüni
+Maglumat ýitirmegiň köpleri "tassyt" (sudden) däl-de: disk weşmegi (mechanical failure — HDD-ler 3-5 ýylda weşýär), ýalaňyçlaýyn pozmak, wirus şifrläp alyy (ransomware), oýjak gapylmak (fire/theft). {{Backup}} — maglumatyň gaýtalanan nusgasy — bir ýerde ýitse, beýlekidäni. Iň tanalyp düşendirilen düzgün: {{3-2-1}}: 3 nusga (asyl + 2 backup), 2 dürli görnüş (ýagny disk + bulut ýa-da USB + NAS), 1 başga ýerde (ýalaňyçlyk ýerde ýa-da bulutta). Görnüşleri: (1) {{Full}} — ähli maglumat: gowy dikeldip bolar, ýöne her gezek köp ýer alýar; (2) {{Incremental}} — soňky backupdan soň üýtgedilenler: iň az ýer, ýöne dikeldirmek "zynjyr" talap edýär (her incremental gerek); (3) {{Differential}} — soňky full-dan soň üýtgedilenler: orta. Iň ýaýran: duýgýyň gije incremental + hepde full. Barlamak gaty möhüm: backupy barlaň (test restore) — "backup bar" diýip ýazgy we dikeldip bolmaýan nusga ýaly.
+::p Amaly: 3-2-1 ýaýlyňyzy taýýarlaň
+1. Siziň üçin "ýyly" maglumat (hünär, synp, suratlar) — sanawyny ýazyň.
+2. Gowy backup görnüşini saýlaň: (a) robocopy ile gije USB-a; (b) File History (Windows); (c) OneDrive/Google Drive — ähli toplum.
+3. "Restore test" gös-göni synag: bir faýly Recycle Bin-de pozuň we File History-den dikeldiň.
+4. Hasabatyňyzy ýazyň: nirede, haçan, nämä göre.
+::q 3-2-1 backup düzgüninde "1" näme diýmek?
+A) 1 gün
+B) 1 başga ýerde (fiziki gapdalga / bulut) *
+C) 1 faýl
+D) 1 nusga
+::t Windows gurallary: File History, Backup and Restore, Restore Points
+Windows-da üç esasy gural: (1) {{File History}} — "öňki wersiýalary" saklaýar: C:\Users içindäki faýllaryňyzyň (belgiler, suratlar, iş resminamalary) her N minutda/ýagdaýda "ýokary" nusgasyny aýratyn diske ýazýar — faýlyň sag basyň → "Restore previous versions" bilen gaýdyp bolýar. Sazlama: Settings → Update & Security → Backup → "Add a drive" (USB/NAS). (2) {{Backup and Restore (Windows 7)}} — "taryhy" ady bilen saklanan doly backup: System Image (boot edýän disk nusgasy) + faýllaryňyzyň backupy; täze Windows-da "Windows 7" ady şonuňlaýyn, ýöne işleýär. (3) {{System Restore (Restore Points)}} — ulgam "düýn" ýagdaýyna: faýllaryňyza degenok, diňe Windows sazlamalary, drajwerler, programmalaryň gurnama ýagdaýyny yzyna getirýär; programma gurnanyňyzdan soň näsazlyk bolsa — "undo" ýaly. Sazlama: "Create a restore point" — System Protection-da açyk we doly disk üçin 5-10% ýer aýratmaly.
+::p Amaly: File History we Restore Point
+1. Settings → Accounts → Sync? ýok: "Backup" (Windows 10: Update & Security → Backup) → "Add a drive" — USB goýuň we sazlaň.
+2. File History Options: "Back up my files" her 10 min/ýylda; "Keep my backups" — hemişelik ýa-da 1 ýyl (ýer talabyna görä).
+3. Bir faýly üýtgediň (ýazyň we ýapyň); sag basyň → "Restore previous versions" — öňki wersiýalary görüň.
+4. "Create a restore point" gös-göni "Create" düwmesini basyň; System Restore bilen "undo" test üçin (SERESAP: indiki işleriňizi ýapyp).
+::q "Restore Point" näme üýtgetmeýär?
+A) Drajwerleri
+B) Programma gurnama ýagdaýyny
+C) Ulanyjynyň şahsy faýllaryny (dokumentler) *
+D) Registry sazlamalaryny
+::t Dikeldirmek (restore): ýiti we örän gowy tejribe
+Dikeldirmek üçin usullar: (1) {{Faýl düzeyi}}: File History / Recycle Bin / "Previous versions" — bir faýlyň/ýerleşýäniniň nusgasyny almak; (2) {{Enjam/Image düzeyi}}: System Image — boot edýän diskiň hemmesini bir nusga; toly weşende ýa-da SSD çalşylanda: "System Image Recovery" boot USB bilen; (3) {{Cloud}}: OneDrive/ Google Drive-da "Recycle Bin" (30 gün), "Version history" (Word/Excel "Info" → Version History) — saýlanan günkü wersiýa. Doly häzirki ösüş: bare-metal recovery — "hemmesini täzeden başlat": System Image + boot USB → 15-30 minutda täze PC. GOWUMLY tejribe: her aý bir "restore test" — üýtgeşik bolan faýlyyzyň "ýalaňaç" ýagdaýyny gaýtaryň we ýeriňizi deňeşdiriň. Ýokarda işlediň: ransomware hasaba alynan bolsa, offline backup (bulut däl-de, USB gizlin) iň soňky goraýyş — ransomware ony hem şifrlap biler!
+::p Amaly: Dikeldirmegi öwreniň (test)
+1. Bir tekst faýly dörediň, ýazyň, ýapyň; File History-niň işleýändigini barlaň; faýly üýtgediň (ýazuňy öçüriň); "Restore previous versions" bilen öňki nusgany alyň.
+2. Word-däki ýa-da OneDrive-daky resminama: sag basyň → Version history — öňki wersiýa bar-ýok?
+3. Recycle Bin-iň işini synag: bir faýly pozuň → Recycle Bin → Restore.
+4. Restore Point döretdiňizmi? Sistemä "System Restore" sazlaň (ýazgy: sazlama ýa-da däl).
+::q Bare-metal recovery näme diýmek?
+A) Diňe bir faýly dikeltmek
+B) Tutuş ulgamy nusgadan täzeden dikeltmek *
+C) Diňe brauzer taryhyny arassalamak
+D) RAM göwrümini üýtgetmek
+::c
+robocopy C:\Data D:\Backup /MIR /LOG:C:\backup.log => Doly synhron (we zyňyňlyy)
+wbAdmin start backup -backupTarget:D: -include:C: -allCritical => System Image (CMD)
+rstrui.exe => System Restore başlatmak
+sdclt.exe => Backup and Restore (Windows 7) guraly
+File History => Settings → Accounts → Windows backup → "Add a drive"
+::x
+Hepte-doly backup skripti (BAT):
+@echo off
+set BACKUP_DATE=%date:~-4,4%%date:~3,2%%date:~0,2%
+robocopy "C:\Documents" "D:\Backup\Documents_%BACKUP_DATE%" /E /R:2 /LOG:"D:\backup_%BACKUP_DATE%.log"
+if %errorlevel% leq 7 (echo OK) else (echo GYRTYYS: %errorlevel%)
+
+File History PowerShell bilen:
+fhmanagew.exe -backupnow
+::w Backup "ýalaňaç" ýylda ýitse (ransomware)?
+Ransomware şifrläp, bulut sync-de hem şifrlenen nusgany ýaňlyş bilen "sync" edip bilýär. Goralyş: (1) offline backup: USB-ňyzy gury gurnap ýa-da gizlin ýerde saklaň (täzeden goşanyňyzda ony doly barlaň); (2) cloud-da "version history" — 30 gün öňki wersiýa bar; (3) 3-2-1: bir nusga hemişe "ýalaňaç" (air-gapped). Dikeldirmekden öň: wirusy doly arassalaň (täze Windows + offline backupdan dikelt — "nuke and restore").
+::w Restore Point işlemeýär / "ýok" diýýär?
+Sebäpler: (1) System Protection öçürilen (C: üçin "Off") — "Configure" → "Turn on system protection"; (2) ýeterlik ýer ýok (restore point-lar disk ýerini 5-15% arasy alyp bilýär — ýokary "Max usage" ýazňyň); (3) sekret çykylýan "corporate" PC-de goralan. Barlag: "rstrui.exe" → "Choose a different restore point" — sanaw boş bolsa, System Protection-a serediň.
+::w Differential we Incremental arasynda dikeldirmek tapawudy?
+Incremental: ilki Full, soňra her Incremental: dikeldirmek üçin FULL + ähli INCREMENTAL zynjyry gerek — bir ýerde ýitse, indiki Incremental ýaramaz. Differential: FULL + soňky DIFFERENTIAL (bir) — ýöne her gezek artýar. Köplenç: hepdelik Full + gijelik Incremental = balans.
+::w "wbAdmin" vs "robocopy" backup üçin?
+robocopy — faýl düzeyli kopya: şahsy faýllar üçin gowy; wbAdmin — "block-level" image: ulgam + drajwerler + ähli: toly dikeldirmek üçin (bare-metal). Saýlaw: şahsy faýllar üçin robocopy/File History; "Windows täzeden gurnansyn" diýseňiz — System Image (wbAdmin).
+::n Hasaba alyň: iň ýagşy backup "siz ýatlanok bolýan backup" — awtomatik, gije, gözegçilikde. "Bir gezek göçürdim" — backup däl-de, arhiw.
+::x
+Event Viewer-de backup wakalary:
+Applications and Services Logs → Microsoft → Windows → Backup → Operational — näme boldy, näme şowsuz (Event ID 4 = backup üstünlikli gutardy).
+::w Cloud backup gowy mi ýa-da ýaly?
+Ikisi hem: bulut (OneDrive, Google Drive, Backblaze) ýalaňyçlyk we ransomware goraýyşy; ýerli USB tiz we göz öňünde. 3-2-1: bulut "1 başga ýer" hökmünde we ýerli USB "2 görnüş". Sürat faýllaryňyzyň "hakyky" nusgasy bulutda däl-de — "sync" ýalaňaç we bilen "backup" tapawutly: sync ýitirmegi hem "sync" edýär!
+
+@@Wirtualizasiýa we bulut esaslary||Bir fiziki kompýutere birnäçe "sanly kompýuter": wirtualizasiýa tehnologiýalary we bulut gulluklarynyň logikasy.
+::t Wirtualizasiýa: abstraksiýa güýji
+{{Wirtualizasiýa}} — bir fiziki enjamyň (server) resurslaryny birnäçe "sanly" (virtual) enjama bölüp bermegi: her biri öz operasiýon ulgamyny, programmalaryny işledýär, ýöne fiziýa-da bir diskiňiň ýüzünde. Esasy gural: {{hypervisor}}: (1) Type 1 (bare-metal): VMware ESXi, Microsoft Hyper-V, KVM — ýaşaýyş ýaly, fiziki serweriň üstünde garaşsyz; (2) Type 2 (hosted): VirtualBox, VMware Workstation Player — Windows ýa-da Linux işleýän ýaly programma hökmünde. Anlaryň içindäki: {{VM (Virtual Machine)}} — faýl görnüşinde: bir .vhdx/.vmdk disk faýly + konfigurasiýa: şunly hem CPU, RAM, network "el bilen" bellenýär. Esasy möhüm: {{snapshot}} — VM-iň "şu ýagdaýda" nusgasyny almak: programma gurnap synanyşyk, soň "yzyna" gaýdyp bolar; ýöne snapshot doly backup däl-de (disk ýerini "aýradýar"). Plerden peýda? (1) test/synag: wirus synagy goşmaça VM-de we şol VM "tazele"; (2) köne programmalaryňy saklaň (Windows XP programma); (3) serwerleriň "ýyldaýyn toplumyny" bir fiziki serwera goýmak (ýyldaýyn çykdajy azalýar); (4) kiberhowpsuzlyk synag gurşawy (isolated network). Windows-da: Hyper-V (Windows 10/11 Pro+): "Turn Windows features on or off" → Hyper-V; ýa-da VirtualBox (beýleki OS-lar üçin hem). Gurnamak: VM-iň RAM/CPU-ni bellik: fiziki RAM-iň ýarysyndan köp goýmaň — host haýallaýar.
+::p Amaly: VirtualBox bilen VM dörediň
+1. virtualbox.org-dan VirtualBox gurnaň we Ubuntu ISO-ny ýükläň (ubuntu.com).
+2. New → Name: UbuntuTest, Type: Linux, RAM: 2048 MB, Disk: VDI, 25 GB → "Create".
+3. Settings → Storage → Controller: ISO-ny "mount" ediň → Start: Ubuntu "Try" bilen işlediň.
+4. Snapshot: Machines → Snapshots → Take (şu ýagdaýy). Bir üýtgeşme ediň (desktop wallpaper), soň "Restore" bilen yzyna gaýdyň.
+::q Hypervisor Type 1 näme?
+A) Windows içinde programma
+B) Fiziki enjamda garaşsyz işleýän (bare-metal) *
+C) Diňe bulut
+D) Antivirus guraly
+::t Kontýnerler: VM-den ýeňil saýlaw
+{{Kontýner}} — VM-iň "ýeňil" görnüşi: VM-iň her biri doly OS (Windows/Linux kernel bilen) bolsa, kontýner diňe programma + zerur kitaphanalar (libraries) — umumy kerneli ulanylýar. Netije: VM saniye/ minutda başlanýar, kontýner milli sekundy; VM gigabaýtlar, kontýner megabaýtlar. Esasy tehnologiýa: {{Docker}}: "image" (temeli nusga) → "container" (işleýän instans): docker run -d nginx — nginx serwerini bir buýrukda. Näme üçin gerek? (1) "Menim kompýuterimde işleýär" mesele: development/production deň bolýar; (2) köp instans: bir serwerde ýüzlerçe kontýner; (3) microservice arhitekturasy. Terminler: image = "gurlan nusga" (read-only), container = "işleýän" (write layer goşulan), volume = "hemişelik maglumat" (container öçse hem galar). Windows-da: Docker Desktop (WSL2 esasly — Windows-da Linux kontýnerleri). Kiberhowpsuzlyk: kontýner ulgam bilen "bölünýär" (isolated), ýöne VM gaty gowy däl — ýalaňaç howpsuzlyk gaty bolsa VM saýlaň.
+::p Amaly: Docker bilen tanalyň (synag)
+1. Docker Desktop gurnaň (docker.com — "WSL 2" talap edýär); docker --version bilen barlaň.
+2. docker run hello-world — ilkinji kontýner (image ýüklenýär we işleýär).
+3. docker run -d -p 8080:80 nginx — nginx başlaň; brauzerde http://localhost:8080 — "Welcome to nginx!" görýärsiňizmi?
+4. docker ps (işleýänler), docker images (ýüklenen imageler), docker stop <id> we docker rm <id>.
+::q Image we container arasyndaky tapawut?
+A) Image = işleýän, container = şablon
+B) Image = şablon (read-only), container = ondan işleýän instans *
+C) Iň soňky ikisi birmeňzeş
+D) Image = RAM, container = disk
+::t Bulut: näme we nähili peýdaly
+{{Bulut}} (cloud) — internet üsti bilen "ýer, ýalaňaç" hasaplaýys resurslar: serwer, ýat, programma. Üç görnüş: {{IaaS}} (Infrastructure as a Service): sanal serwer, disk, tor (Amazon EC2, Azure VM) — "fiziki enjam, ýöne kirä"; {{PaaS}} (Platform): programma işledýän gatlam (Azure App Service, Heroku) — "kod ýazyň, enjamy bize goýberiň"; {{SaaS}} (Software): taýýar programma (Gmail, Office 365, OneDrive) — "çykyly ulanyň". Näme üçin peýda? (1) ýyldaýyn: islendik wagt "ýokary/düşür" (scalability); (2) çykyly: doly weşse-de ýalaňaç maglumat galar (durability); (3) her ýerde: internet bar bolsa, işleýär; (4) ýalaňaç: siz fiziýa bilen meşgul bolmaň — "server otagy, sowadyjy, tok" olaryň meseleleri. Töwekgelçilikler: (1) internet garaşmak; (2) gizlinlik: maglumatlaryň beýleki gurşawda; (3) çykdajy "ýyldaýyn" ýylda ýylda artýar (ýalaňaç "ýasyk" bolsa); (4) "vendor lock-in" — bir bulutdan beýlekjine geçmek kyn. Türkmen ulgamlarynda bulut: muny bilip alňyň: "seniň maglumatyň haýsy ýerde" — hökümet/okuw torunda bolsa, ýerli dikeldirmegi saýlaň.
+::p Amaly: Bulut bilen işleýň (töwekgelçiliksiz)
+1. Bir SaaS ulanyň (Gmail/OneDrive): iki aýratynlygy sazlaň — "Offline access" we "2FA" açykmy?
+2. "Storage" barlag: OneDrive-da bir faýly "ýalaňaç" (cloud-only) ediň — ýerli diskde ýer azalýar, internet bar bolsa açylýar. Seredip görüň (icon).
+3. IaaS-yň hakykatyny görüň: AWS Free Tier ýa-da Azure Free hesaba "Virtual Machine" döredip görüň (seredip, soň ýok edip — pul goýmaň); VM-iň ýalaňaç köprügini saýlamagyň ähmiýetini ýazyň.
+4. 3-2-1-diki ýeriňizi kesgitläň: bulut "1 başga ýer" hökmünde.
+::q SaaS näme?
+A) Sanal serwer kirä almak
+B) Taýýar programma internetden ulanylýar (Gmail, Office 365) *
+C) Faýl ulgamyny dolandyrmak
+D) Drajwer gurnamak
+::c
+Hyper-V => Windows 10/11 Pro-da wirtualizasiýa
+VirtualBox => Type-2 hypervisor (gyzyň)
+VMware Workstation Player => Oýnatylýan VM guraly
+vhdx / vmdk => Wirtual disk faýly (VM-iň diski)
+Snapshot => VM-iň "şu ýagdaý" nusgasy
+Docker => Kontýner platformasy
+docker run -d -p 80:80 nginx => Nginx kontýneri
+IaaS / PaaS / SaaS => Bulut üç gatlam
+::w VM gaty haýallaýar — näme üçin?
+Sebäpler: (1) RAM az: VM-e gowy RAM beriň (fiziki-iň ýarysyndan aşa); (2) Hyper-threading öçük: BIOS-da "VT-x/AMD-V" açykmy? (Task Manager → CPU → Virtualization: Enabled); (3) Disk: SSD VM-iň diski üçin gowy (HDD-de disk 100%); (4) "Guest Additions" gurnanok: grafiki we file integration ýok — gurnaň. Netije: "ýaşaýyş" VM-iň "batareýa" ýaly: ulanylyş ýylda gowy.
+::w Snapshot backup däl-de nähili?
+Snapshot: VM-iň häzirki "ýagdaýy": işleýän RAM + diskde üýtgedilen bölekleriň "ýazgy nusgasy". Faýl düzeyinde: disk ýeriniň "ýazgy" görnüşinde saklanmagy; "Revert" şol nusgany gaýtaryp, indiki üýtgedilenleri ýok edýär. Backup bolsa: başga diske aýratyn göçüriş — disk weşse hem galar. Düzgün: snapshoty "ýalaňaç" gurşawda goýmaň — uzak wagt saklasaňyz, disk ýeri doldurýar we VM haýallaýar.
+::w Docker kontýneri wirus ýokaýarmy?
+Kontýner ulgamdan "izolirlenýär" (namespace/cgroups), ýöne bir kernel: kernel-däki gowşaklykdan hem geçip biler. VM (Hyper-V) has berk izolýasiýa (virtual hardware). Kiberhowpsuzlyk: "ýokaýan" zat kontýnerde bolsa, host-a "çykyp" ýöne "ýokarky gatlyklar" bilen goýulan bolsa. Düzgün: gelmedik imageleri ulanyjyň, checksum-lary barlaň.
+::w Bulut "howpsuz"my ýa-da ýok?
+"Ikisi hem": IaaS-da fiziki goraýyş, tok, sowadyjy — provider-iň mesele; ýöne siz "VM-iň içindäki" zatdan (drajwer, programma) ýaly goraýjy. "Shared responsibility model": provider "bulut" goraýar, siz "bulutta" goraýarsyňyz (parollar, açarlar, maglumat gizlinligi). Şifrläp saklaň (server-side we client-side şifrlämeler — Aý 4 kriptografiýa).
+::n VM-de malware synag gowy ýylda saýlaw: "ýalaňaç" (isolated) network: VM Host-only ýa-da custom internal switch — internete hiç zat gatnany ýok. Snapshot "ýalaňaç"dan öň alňyň.
+::x
+Hyper-V quick create:
+New-VHD -Path D:\VMs\Disk1.vhdx -SizeBytes 25GB
+New-VM -Name Test -MemoryStartupBytes 2GB -VHDPath D:\VMs\Disk1.vhdx
+Start-VM Test
+
+Docker bir setirde:
+docker run -d --name web -p 80:80 --restart unless-stopped nginx
+::w "WSL 2" nähili işleýär?
+Windows Subsystem for Linux: Windows-da doly Linux kernel (wirtualization esasly): Docker Desktop hem ony ulanyýar: Windows-da Linux kontýnerleri "native" ýaly işleýär: wsl --list --verbose bilen görüň (VERSION 1 ýa-da 2). WSL2 VM-den ýeňil, kontýnerden has doly OS.
+::w "Cloud vs on-premise" (ýerli) saýlawynda nähili baha berýärler?
+Üç sorag: (1) maglumat gizlinligi (ýylda ýalaňaç degişli) — ýerli gowy; (2) çykdajy: başlangyç (server+surdyrma) vs aýlyk; (3) "ýokaryk/ýok" talaby: Black Friday ýaly ýüklendirme bulut gowy (autoscaling). Synanyşyk: A4 temalarynda "hybrizd" (ýeriňizde + bulut backup) iň köp saýlanýan.
+
+@@Kriptografiýa we parol howpsuzlygy||Maglumatyň nähili şifrlenenidigi we parol goraýşynyň hakyky syrlary — hashing, salt, 2FA.
+::t Şifrläň we hashing: iki tapawutly zat
+{{Şifrlämek}} (encryption): maglumaty "açary" bilen goralan görnüşe öwürmek we gaýtadan açmak mümkin: iki gurşaw: (1) {{symmetric}} (simmetrik): bir açar hem ýazýar hem okalýar — AES (Advanced Encryption Standard): has tiz: müňlerçe MB/s: HTTPS, Wi-Fi WPA2/3, disk şifrlämeleri (BitLocker, VeraCrypt); (2) {{asymmetric}} (asimmetrik): iki açar: {{public}} (açyk — hemmä berýär, şifrleýär) we {{private}} (ýalaňaç — diňe size, açýar): RSA, ECC: has haýal (sany/yüz esse): internetiň esasy: TLS (HTTPS), SSH, bitcoin, PGP. Ýumşak aňlatma: simmetrik = bir açarly jaý; asimmetrik = "guty": her kim gapaç açar bilen salýar, ýöne açyp almak diňe siziň gizlin açaryňyz bilen. {{Hashing}} (heş): bir ýönelişli "barmak yzyny": parol "123456" → e10adc3949ba59abbe56e057f20f883e (MD5) / şonuňlaýyn uly: SHA-256: beýle öz-özünden gaýdyp açylmaýar: paroly saklamak gowşaklygy: "parolyňyzy unutsaňyz, dikeldip bolmaýar — täze goý" sebäbi: heşlenen parol torulýanok. Netijä täsir: "Has-da gowy" heş (bcrypt, Argon2) hem "salt" (her hasap üçin aýratyn utga — ýalyşyp hasaplamagyň öňüni alýar) bilen ulanylýar.
+::p Amaly: Heş we şifrläni görüň
+1. CMD-de: certutil -hashfile C:\Windows\notepad.exe SHA256 — bir faýlyň "barmak yzyny" alýarsyňyz; netijäni ýazyň.
+2. Online "hash generator" (çykyly maglumatyňyz ýok): "salam" sözini MD5 bilen heşläň (e9d71f5ee7c92d6dc9e92ffdad17b8bd ýaly).
+3. VeraCrypt (ýa-da 7-Zip "Encrypt") bilen bir USB bölegini şifrläň: açar parol bilen açylýar; parolsuz "ýalaňaç" görünýär.
+4. BitLocker: sag basyň C: → "Turn on BitLocker" (Windows 10/11 Pro) — disk şifrläp: parol ýaly açar gerek. Sazlamagyň "recovery key" (dikeldirmek açary) — ýagdaýda çykyly ýerde ýazdyryň!
+::q Asimmetrik şifrlämäniň esasy artykmaçlygy?
+A) Has tiz
+B) Açyk açaryňy bermek howpsuz — şifrleýär, ýöne açyp bilmeýär *
+C) Parol gerekmeýär
+D) Diňe simwollary şifrleýär
+::t Parol howpsuzlygy: näme gowy "kebap"?
+Iň uly howpsuzlyk gowşaklygy: parol. Parol gowy bolmagy üçin: (1) {{uzynlyk}} — 12+ simwol: "kebap" (5) saniye-da ýylda; "Tr&mk3n!2026Kurs" (16) ýyldaýyn; (2) {{dürli görnüş}}: uly harp, kiçi, san, simwol; (3) {{özboluşly}}: her ýer üçin başga: biri "ýyldaýylsa", hemmesi "ýyldaýylýar"; (4) {{parol dolandyryjy}} (password manager): Bitwarden, KeePass — bir esasy parol + ähli beýleki parollar: "ýatda saklamak däl, kopyläň". ÝALŇYŞ synanyşyklar: "Adyňyzy + 123", "2024", "qwerty" — howpsuzlyk gaty gowy däl. {{2FA}} (iki faktor): parol bilen + telefona gelen kod (TOTP: Google Authenticator) ýa-da "Yes" (push): parol ýyldaýylsa-da, telefonyňyz gerek — 99% hüjümiň öňüni alýar. Synanyşyk: Google/ Microsoft hasabynyzda 2FA açykmy? Açyň.
+::p Amaly: Parol gowylygyny barlaň
+1. HaveIBeenPwned.com (ýa-da "Firefox Monitor") — e-poçtaňyzy ýazyň: haýsy ýyldaýylyş (data breach) gatnaşypdyr? (Parol ýazmaň!)
+2. Parol menejirini gurnaň (Bitwarden): bir hasap dörediň, 5 paroly "generator" bilen üýtgediň.
+3. 2FA açyň: Google hesaby → Security → 2-Step Verification; "Authenticator app" saýlaň.
+4. Windows-da parol syýasatyny görüň: net accounts — "Password does not expire" (3. hasap) — sazlama: net accounts /maxpwage:90.
+::q 2FA näme üçin gowy?
+A) Paroly has uzyn edýär
+B) Parol ýyldaýylsa-da, goşmaça faktor gerek *
+C) Internet has tiz
+D) Viruslary tapýar
+::c
+AES => Simmetrik şifrleme (tiz)
+RSA / ECC => Asimmetrik (public/private)
+SHA-256 => Heş funksiýa (barmak yzy)
+bcrypt / Argon2 => Parol heşleýji (göý-börü goşýan)
+BitLocker / VeraCrypt => Disk şifrlämeleri
+WPA2 / WPA3 => Wi-Fi şifrlämesi
+TLS => HTTPS-in şifrläni
+::w "HTTPS padlock" doly howpsuzlykmy?
+Ýok: iki aýratynlyk: (1) sahypanyň şifrlenen ýaly, ýöne hakyky däl bolup biler (phishing: "bank-login-secure.com" hem HTTPS); (2) "Mixed content": sahypada bir bölek http (şifrsiz) bolsa, kelseňiz "Not secure" diýýär. Barlag: sahypanyň domen ady (URL) dogrumy? SSL sertifikaty kim üçin (EV/ OV/ DV)?
+::w BitLocker vs VeraCrypt?
+BitLocker: Windows-da gurlan, TPM çipini ulanyýar (parolsuz açylýar), firket/okul tarapyndan dolandyrylyp biler; VeraCrypt: gowmy-ýok (open source), hidden volume (ýalaňaç, "ýyldaýylsaňyz" ýaly), cross-platform. Saýlaw: şahsy synag üçin VeraCrypt (kontrol sizde), kompaniýa PC-de BitLocker.
+::w Parol menejirini näme üçin gowaýýar?
+Adam bir-bir ýatda saklap bilýän parol sany: 5-7. Parol menejir: bir esasy parol (uzyn, akylly) — ähli beýleki parollar 20+ simwol, her saýt üçin özboluşly. Hüjüm "ýyldaýylyp" biri bilen beýleki ýarmaga synanyşýar: parollar özboluşly bolsa, zyňyň azalýar. Gowulanmaz: esasy paroly ýatdan çykarmaň (ýazyp ýadada saklaň) we 2FA açyň.
+::w "Zero-knowledge" bulut näme?
+Bulut gullugy (mysal Tresorit, ProtonDrive): maglumatyňyz serwerde şifrlenen, açar diňe sizde — provider okap bilmeýär: "biz näme saklaýandygymyzy bilmeýäris". Ýalaňaçlyk gowy; ýöne parolyňyzy unutsaňyz — hiç kim dikeldip bilmeýär (biz hem däl).
+::w "Salting" nähili işleýär?
+Her hasap üçin aýratyn "salt" (random tekst) parola goşulyp, soňra heşlenýär: iki ulanyjynyň paroly "123456" hem bolsa, heşleri dürli: rainbow table (ýyldaýylan heş sanawy) işlemeýär. Brute-force gaty gowy däl (H100 GPU-da bcrypt gaty haýal) — Argon2, scrypt ulanylýar.
+::n Howpsuzlyk: heş "çözüp bolmaýar", ýöne "tapyp bolýar" (brute-force / dictionary): gowy hash + salt + uzyn parol + 2FA = berk galkan.
+::x
+OpenSSL bilen simmetrik şifrläň:
+openssl enc -aes-256-cbc -salt -in gizlin.txt -out gizlin.enc
+openssl enc -d -aes-256-cbc -in gizlin.enc -out achyk.txt
+
+Windows Credential Manager:
+cmdkey /list — ýatda saklanan loginsynyz görünýär (seresap!).
+::w Certificate (SSL/TLS) nähili işleýär?
+Sahypa HTTPS: serwer siziň "public key" bermeňe? Beýle: serwer sertifikaty (CA — Certificate Authority, mysal Let's Encrypt) bilen tassyklanan "public key"-i iberýär; brauzer şol CA-yň açy bilen "hakykadan ekenini" barlaýar; soňra sessiýa açary şol public key bilen şifrlap iberilýär: simmetrik (AES) geçýär (tizlik üçin). Netije: CA "güwen gatlagy" — CA-nuň private key-i ýyldaýylsa, ähli sertifikatlar ýyldaýylýar.
+
+@@Tor howpsuzlygy: phishing, MITM, VPN||Kiberhowpsuzlygyň iň ýygy hüjüm usullaryny we goraýyş tejribesini öwreniň.
+::t Phishing: "ýumşak" hüjüm — tehniki däl, psihologiki
+{{Phishing}} (balamak) — saýtyň/e-poçtaňyň "hakyky ýaly" görünýän ýalanyny ýasamak: netijä girmek üçin: (1) {{E-poçta}}: "Bankyňyz: hasabyňyz bloklanar" — täzeden login; (2) {{Web saýt}}: "login.microsoft-secure.com" (şunda "secure" diýen söz hakyky däl); (3) {{SMS}} (smishing): "Paketynyz gowşyk, tassyklaň"; (4) {{Voice}} (vishing): "Men bankdan, şahsyýetiňizi tassyklaň". Nähili tanamaly? (1) URL-döw (domen): "paypal.com.evil.com" — iň soňky iki bölegi asyl; (2) garaşsyz "spelling" ýalňyşlary; (3) "ýatdan gowşak" täzelenmäge mejbury; (4) garaşsyz goşmaça "häzir özüňiz ýapman" ýaly gyssaglylyk. Ýalaňaçlyk: "Belli olmaýan goldawy açmaň, bilşiňiz bar bolsa — onyň salgysyny ýazyň ýa-da goňşy açyň". 2FA hem goraýýar (ýöne "real-time phishing" geçýär — "Yes" basmazdan öň gözden geçiriň).
+::p Amaly: Phishing mysallaryny tanaň
+1. Google-da "phishing quiz" (OpenDNS Phishing Quiz ýaly) — 10 mysalyň näçesini dogry tapýarsyňyz?
+2. Aşakdaky domenleri "asyl" we "ýalan" diýip tapawut edip görüň: (a) paypal.com.security-check.net (b) paypal-security.com (c) paypal.com (d) paypa1.com (i bilen 1).
+3. Haýsy alamatlara garaşyp tanydyňyz? Ýazyň (URL, spelling, gyssaglylyk).
+4. Öz e-poçtaňyzyň Spam ýa-da Junk papkasyny açyň — şübheli hat bar-ýok? (Diňe okaň, basmaň!).
+::q "paypal.com.security-check.net" domen näme?
+A) PayPal-yň resmi saýty
+B) "security-check.net" saýty (PayPal däl) *
+C) PayPal-yň howpsuzlyk bölümi
+D) Google saýty
+::t MITM we Wi-Fi howpsuzlygy: tordaky "duturdyjy"
+{{MITM}} (Man-in-the-Middle) — hüjümçi siz bilen sahypanyň arasyna girýär: "men router-ň ýerinde": iki görnüş: (1) {{Evil twin}}: "Cafe_WiFi_Free" diýen ýalan Wi-Fi (hakykysy "Cafe_WiFi"): birikseňiz, ähli HTTP trafik gaty açyk; (2) {{ARP spoofing}}: ýerli torda "men gateway-men" diýýär; PC-ler trafiki hüjümçä iberýär. HTTPS şifrlenen trafigi açyp bilmeýär (ýöne "ýokarky" HTTP-sahypalarda "Not secure" görseňiz, açyk); ýalaňaçlyk: "HTTPS everywhere" we HSTS (brauzer ýalaňaç HTTP-y alyp gaýdýar). GOWUMLY goraýyş: (1) açyk Wi-Fi-da şahsy bank işini etmeň (VPN ulanyň); (2) HTTPS gulpy barlaň; (3) "Forget this network" — köne açyk torlar avtomatik birikýär. Ev tapawudy: MITM "ýetip bilen" hüjüm — şifrleme doly bolsa, "ýüzüniň" görýär, mazmunyny däl.
+::p Amaly: Wi-Fi ýagdaýyny barlaň
+1. Şu wagt birikýän Wi-Fi ady we tordaşy: "Public/Private"? Windows "Public" saýlaň (açyk torda).
+2. CMD-de: netsh wlan show interfaces — "Authentication" WPA2/WPA3my? (WEP bolsa howpsuz däl).
+3. Brauzerde: http://neverssl.com — HTTP sahypasy: "Not secure" görýärsiňizmi? Indi https://google.com — tapawudy.
+4. Wi-Fi sazlama: "Auto-connect" belliklerini gizlin torlardan aýryň.
+::q "Evil twin" hüjümi näme?
+A) Iki Wi-Fi routeri
+B) Hakyky Wi-Fi-a meňzeş ýalan tora gurşaw *
+C) Antivirus taktikasy
+D) Surat gurnalgy
+::t VPN: näme, näme däl, nähili saýlanýar
+{{VPN}} (Virtual Private Network) — PC-ňiz bilen VPN serweriň arasynda şifrlenen "tunel": (1) ýalaňaç Wi-Fi-da MITM göz ýapýar — gören zady şifrlenen; (2) IP-ňiz gizlenýär — saýt siziň "ýyldaýan ýeriňizi" VPN serweriniň ýeri görýär; (3) "ýurdan blok" aýlanyp geçmek. NÄME DÄL: doly anonimlik däl (VPN provider göreýär); wirusdan goraýyş däl (antivirus gowy). Görnüşleri: (1) "Consumer" VPN (ExpressVPN, Mullvad, ProtonVPN) — ýalaňaçlyk; (2) "Corporate" VPN — iş toruna goşulmak (anykayjylyk). Saýlaw: (a) "no-logs" (günlek ýazgysy ýok) — audit edilen; (b) gaty protokollar (WireGuard, OpenVPN — PPTP howpsuz däl); (c) ölçeg: ýalaňaç saýtyň "VPN bile" has haýal bolýar (şifrleme + aralyk serwer). Tejribe: açyk Wi-Fi-da VPN açyk-ýok haýsy tapawudy bar? (IP-ňizi whoer.net ýaly saýtdan barlaň).
+::p Amaly: VPN-iň täsirini görmek
+1. VPN-siz: whatismyip.com (ýa-da "what is my IP") — IP-ňizi we ýerliňizi ýazyň.
+2. Bir VPN (ProtonVPN free, Mullvad trial) gurnap birikňiň; şol saýt gaýtalan: IP we ýer üýtgedimi?
+3. Oňyn we oňsyz taraplary ýazyň (tizlik, gizlinlik).
+4. Açyk Wi-Fi siziň üçin näme üýtgedýänini düşündiriň (MITM goraýyş).
+::q VPN nähili goraýar?
+A) Wiruslary doly öçürýär
+B) Tordaky maglumatyňyzy şifrläp, MITM-iň gözüni ýapýar *
+C) Parollaryňyzy ýokarylandyrýar
+D) Diski goraýar
+::t DDoS we sosial inženieriýa: beýleki hüjümler
+{{DDoS}} (Distributed Denial of Service) — müňlerçe "zombi" PC (botnet) bir saýta/gulluga bir wagtyň özünde haýyş: serwer "ýükden" düşýär: "ýyldaýylýar" däl-de, "garaşsyz" ýyldyzyna okatýar. Botnet: wirusly PC-ler "hüjümçiniň goşlugy" hökmünde: ýöne PC-ňiziň "ýaşaýan" ýaly işleýär: alamaty: internet gaty haýal, ýöne CPU boş. GOWUMLY: wirusy arassalaň (Aý 3), routerda "egress filtering". {{Sosial inženieriýa}}: "ýumşak" hüjüm — tehniki zyňy däl: "Men IT bölüminden, parolyňyzy tassyklaň" telefonynyň üsti: "Ýalaňaçlyk bilimleri" iň berk goral: (1) şübheleniň; (2) başga kanal bilen tassyklaň (ofisiň belgisinden); (3) hiç kime parol ýazmaň; (4) USB-leri ýalaňaç ýerde gözlemeýin (BadUSB).
+::p Amaly: "Sosial inženieriýa" rol
+1. "Hüjümçi" roly: dostyňyza "IT helpdesk"-den telefon ýaly, parol soraň; näme etdiňiz? Näme aýdyp goraldyňyz?
+2. Bir USB flaşka tapylan ýaly "ýyldaýyň" (öz USB-iňiz): içine "Parolynyz.txt" faýly goýuň, Synag PC-de açylanda näme bolýar? (Autorun däl, ýöne "kuryerlik" psihologiýa).
+3. Haýsy "ýalan" gowy işledi: "Prezidentden hat", "töleg şowsuz", "aýyplanma"? Ýazyň.
+::q DDoS hüjüminde "botnet" näme?
+A) Antivirus
+B) Wirusly PC-lerden düzülen "zombi toru" *
+C) Wi-Fi router
+D) Saýtyň gatyşygy
+::c
+Phishing => Ýalan e-poçta/saýt bilen parol ogurlamak
+Spear phishing => Belli adam üçin ýönekeýleýin (CEO fraud)
+MITM => Ortadaky hüjümçi (tordaky "duturdyjy")
+Evil twin => Ýalan Wi-Fi tora gurşaw
+VPN => Şifrlenen tunel (açyk Wi-Fi goraýyş)
+DDoS => Köp enjamlar bilen "gök galmak"
+Botnet => Wirusly PC-ler zynjyry
+Social engineering => "Adamlary" aldaw
+::w "Gyzyl bilen ýazyldy" diňe okaw?
+E-poçtadaky baglanyşyklar: siz gormän "başga ýere" gider; sag basyň → "Copy link address" bilen hakyky ýerini görüň; ýa-da "hover" (syçanyňyzyňy goýuň) — browser-den aşakdaky setirde hakyky URL görüne.
+::w Parolym ýyldaýyldy — indi näme?
+Tez hereket: (1) başga hasaplarda şol paroly üýtgediň (parollar gaýtalanýar!); (2) "haveibeenpwned"-de hasaba alyň; (3) 2FA açyň; (4) bankyňyza habar beriň (kartyňyzy "freeze" ediň); (5) "ýaly" ýyldaýylyşlary "ýatdan çykaryň".
+::w VPN bilen hem saýtlar meni tanýar?
+Cookies, browser fingerprinting (brauzeriň "barmak yzy": fontlar, pluginler), account login. VPN IP-ňizi üýtgedýär, ýöne "brauzeriňizi" däl. Tor Browser has berk: üç gezek "relay" (ýokary anonimlik), ýöne has haýal.
+::w "Whaling" we "CEO fraud" näme?
+"Balina awy": kompaniýa ýokary derejeli (CEO) ýaly "ýalan" e-poçta: maliýa işgäri "ýygnak saklamak üçin" pul iberýär: "gyssagly" we "gizlin" diýen alamatlar. Goral: iki adam tassyklamasy (four-eyes), başga kanal (telefon) bilen tassyklamak.
+::w "Honeypot" gowy ýa-da erbet?
+"Ýalaňaç gurşaw" (honey): howpsuzlyk hüjümçileri "tutlýan" ýaly: mesele üçin: kibernetik torlarda "ýalaňaç VM" goýulýar — hüjümçi girende, göz öňünde saklanylýar we "gapdalynda" goralýar. Siz üçin: "ýalaňaç" ýerleriňizi (esasy router) "ýalaňaç" görnüşde goýmak — howpsuzlyk tejribesi (deception).
+::n Gyzyl setirler: (1) "Bankyňyz" SMS-e basmaň — bankyň belgisinden (kartynyň arkasynda) ýazyň; (2) USB tapylsa — goşmaça gözlemeýin; (3) Parollary hemişe "ýyldaýylyp biljek" görnüşde goýuň (parol menejir + 2FA).
+::x
+"Şübheli hat" barlag sanawy:
+[ ] Gönderiji: tanýaryňmy? (domain deňeşdir)
+[ ] Gyssaglylyk: "24 sagat", "hemişe" diýýärmi?
+[ ] URL: sag basyp "copy link address" — dogrumy?
+[ ] Grammatika ýalňyşyklary?
+[ ] Goşmaça faýl (invoice.pdf.exe, macro)?
+
+Wi-Fi barlag:
+netsh wlan show interfaces  # Authentication: WPA2/WPA3
+::w "Zero trust" ýörelgesi näme?
+"Hiç kime işenme, hemmesini tassykla": iş torunda — hemişe "kimdir, nämä gireýär" göz öňünde saklanylýar (VS köne: "içerdeyän gowulan"). Amaly: 2FA + device compliance + least privilege (Aý 2 bilen baglanyşykly).
+
+@@Jemleýji synag: doly bahalandyrma||Ähli aýlaryň jemi: teoriýa, praktika we "NÄME ÜÇIN" gatnaşygy — iň soňky taýýarlyk.
+::t Esasy bilymleriň gysga kartoçkalar
+Ähli 4 aýyň "ýüregi" üç güýç: (1) {{Ulgam}}: ulanyjylar/rugsatlar (net user, icacls, UAC, least privilege), prosesler (Task Manager, tasklist/taskkill, "ýalan" prosesi tapmak), hyzmatlar (services.msc, Automatic/Manual), awtomatlaşdyryş (Task Scheduler, BAT/PowerShell). (2) {{Tor}}: IP/subnet (192.168.x.x private), DHCP vs statik, DNS (nslookup, flushdns), firewall (Inbound/Outbound, wf.msc), paýlaşyş (\\IP\Share, net use, Share+NTFS), tor howpsuzlygy (HTTPS, phishing alamatlary). (3) {{Howpsuzlyk}}: Defender (Real-time, Quarantine), wirus logikasy (autorun, gysgaýadyň, Startup/Run, Task Scheduler persistence), forensika (Open file location, Digital Signatures, Autoruns), backup (3-2-1, File History, Restore Point, robocopy/xcopy). Her biri üçin: "däl-de" nähili — prosesi duruzmak ýalňyş däl-de, "zapuskçyny tapyň" gowy; backup "ýalaňaç" sync däl-de, "ýalaňaç" restore-test gowy.
+::p Amaly: Öz-özüňizi barlaň (ýazgy)
+1. Her aýdan 3 buýruk ýazyň we islendikini ýerine ýetiriň (jemi 12 buýruk): mysal Aý 1: ipconfig, dir /a:h, taskmgr; Aý 2: icacls /grant, wf.msc, net use; Aý 3: attrib, taskkill, schtasks; Aý 4: Get-Service, docker run, openssl enc.
+2. Her biri üçin "näme üçin" bir söz bilen ýazyň (mysal: icacls — "rugsatlary görmek").
+::q Esasy baglanyşyk: "Startup ýazgysy" üçin haýsy gural?
+A) nslookup
+B) Task Manager → Startup / Autoruns *
+C) Disk Management
+D) Calculator
+::t Synag formaty we ýygnaýyş tertibi
+Synag üç bölümde: (1) {{Teoriýa}} (20%): 10 test sorag — her aýdan 2-3: CPU vs RAM, NTFS vs FAT32, DNS, least privilege, HTTPS, hashing vs encryption, phishing. (2) {{Praktika}} (60%): 5 ýerine ýetiriş: (a) ulanyjy döretmek we rugsat bermek (net user + icacls); (b) tor barlagy (ping gateway → 8.8.8.8 → nslookup) we statik IP ýazmagy; (c) firewall Outbound Rule bilen programma bloklamak; (d) BAT/PowerShell skript (xcopy backup + log); (e) gizlin papkany attrib bilen dikeltmek. (3) {{NÄME ÜÇIN}} (20%): 2 garaşylma sorag: "Internet şowsuz — sebäbini göster" we "Wirus gaýdyp gelýär — nähili düzetmeli?" — her biri 4 ädimli gurluş bilen (Alamaty, Barlag, Sebäp, Düzetme). Golýeriňizi ýazýarkynyz: komandanyň "gaty" netijesini (0x0, Access Denied) ýazyň — derňewçi gözleýär.
+::p Amaly: Doly simulýasiýa (90 min)
+1. 15 min: 10 teoriýa soraň (kitaby ýapyp, öz-özüňiz).
+2. 45 min: ýokardaky 5 praktiki ýerine ýetiriş (her biri 8-9 min).
+3. 30 min: 2 NÄME ÜÇIN jogaby ýazyň we 4 ädimli gurluşy barlaň (bellik: "Düzetme" ädiminde buýruk ýa-da gural ady görkezilmeli!).
+::q Synagda iň ýokary bal berýän näme?
+A) Diňe komandany ýazmak
+B) Meseläni "görmek" we düzgüni ýygnakly görkezmek (4 ädimli) *
+C) Köp buýruk ýazmak
+D) Tiz işlemek
+::c
+Aý 1 => Windows: enjam, faýl, CMD, IP/DNS
+Aý 2 => Ulanyjy, rugsat, firewall, paýlaşyş, Registry/Gpedit
+Aý 3 => BAT, awtomatlaşdyryş, wirus logikasy, forensika
+Aý 4 => San ulgamlary, algoritmler, Python, PowerShell, hyzmatlar, backup, wirtualizasiýa, kriptografiýa
+::w Bir buýruk bilen "doly görnüş"?
+"Împortant" diňe däl-de "balagatly": (1) net user — ulanyjy sanawy; (2) ipconfig /all — tor maglumaty; (3) tasklist — prosesler; (4) Get-Service — hyzmatlar; (5) Get-Process — prosesler (PowerShell); (6) netsh advfirewall show allprofiles — firewall. Synagda "haýsy gural" diýilse, ilki netije görkezmäge synanyşyň.
+::w "NÄME ÜÇIN" gowy jogabyň 3 alamaty?
+(1) Alamaty "gözleýän": "ýalňyş kody 0x80070035" ýaly; (2) Barlag tertibi: "gateway → 8.8.8.8 → google.com"; (3) Düzetme netijeli: "DNS 8.8.8.8 etdim, google.com işleýär". Ýalaňaç "DNS nädogry" — ýarym jogap.
+::w Stres astynda gowy synag?
+(1) 10 min ilki göz öňünde geçiriň: haýsy sorag haýsy aýa degişli; (2) praktikada ilki "ňokdy" ýumşak: net user → icacls → ping; (3) NÄME ÜÇIN-de wagtyň 40%-y alamaty-barlagda sarp edin — şol iň berk; (4) 5 min galanda: gowulan ýazgyňyzy gözden geçiriň (komanda ady, ýol, gatylyk).
+::x
+Jemleýji barlag sanawy (hemme aýlar):
+[ ] Enjam: Task Manager (CPU/RAM/Disk), msinfo32
+[ ] Faýl: attrib, dir /a:h, giňeltme (photo.jpg.exe)
+[ ] CMD: cd, copy/move/ren/del, tasklist/taskkill, where
+[ ] Tor: ipconfig, ping, tracert, nslookup, net use
+[ ] Ulanyjy: net user, net localgroup, icacls (grant/remove)
+[ ] Firewall: wf.msc, Outbound/Inbound Rules, netsh advfirewall
+[ ] Paýlaşyş: Properties → Sharing, \\IP\Share, Share+NTFS
+[ ] Registry: regedit, HKLM/HKCU, Policies, gpupdate
+[ ] BAT: @echo off, set, if exist, xcopy, scheduler
+[ ] Wirus: attrib -h -s -r /s /d, Autoruns, msconfig/Startup
+[ ] San/Alg: ikilik/hex, binary search, O(n)
+[ ] Python: print, input, if/for, def
+[ ] PowerShell: Get-Process | Where, ExecutionPolicy
+[ ] Hyzmatlar: services.msc, Automatic/Manual, schtasks
+[ ] Backup: File History, Restore Point, robocopy /MIR
+[ ] Wirtualizasiýa: Hyper-V/VirtualBox, snapshot vs backup
+[ ] Kripto: AES/RSA, hash+salt, 2FA, BitLocker/VeraCrypt
+[ ] Tor howpsuzlygy: phishing alamaty, MITM, VPN
+::n Soňky maslahat: "Öwrenen zadymy özleşdirmek üçin" — bir dostuňyza bir temany (mysal: DNS) 5 minutda düşündiriň. Düşündirip bilseňiz — synagda şol tema siziň "ýeňil" soragyňyz.
